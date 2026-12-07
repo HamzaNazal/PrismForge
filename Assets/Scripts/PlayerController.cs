@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public float currentSpeed;
-    private float maxSpeed = 450f;
+    private float currentSpeed;
+    private float maxSpeed = 455f;
     private float targetSpeed = 450f;
     private float acceleration = 0.045f;
     private float velocity = 0f;

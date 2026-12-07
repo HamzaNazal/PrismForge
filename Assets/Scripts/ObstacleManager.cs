@@ -1,28 +1,26 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class ObstacleManager : MonoBehaviour
 {
-    public GameObject obstaclePrefab;
+    private GameObject obstaclePrefab;
     private float spawnInterval = 2.5f;
+    
+    public List<GameObject> obstacles;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         InvokeRepeating("SpawnObstacle", 0, spawnInterval);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    
     void SpawnObstacle()
     {
-        float x = Random.Range(-3.12f, 3.12f);
-        float y = Random.Range(-5.2f, 5.2f);
+        obstaclePrefab = obstacles[Random.Range(0, obstacles.Count)];
+        
+        float x = Random.Range(-3.5f, 3.5f);
+        float y = Random.Range(-5.5f, 5.5f);
         float state = Random.Range(0, 4);
         if (state == 0)
         {
