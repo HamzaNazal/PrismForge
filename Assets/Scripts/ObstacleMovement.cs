@@ -2,25 +2,28 @@ using UnityEngine;
 
 public class ObstacleMovement : MonoBehaviour
 {
-    public Color amber;
-    public Color cyan;
+    public ColorTypes colorType;
+    private Color32 currentColor;
+    private Color32 red = new Color32(255, 110, 0, 255);
+    private Color32 blue = new Color32(0, 194, 255, 255);
 
     private float speed = 2;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        amber.a = 1f;
-        cyan.a = 1f;
+        colorType = (ColorTypes)Random.Range(0, 2);;
         
-        if (Random.Range(0, 2) == 0)
+        if (colorType == ColorTypes.Red)
         {
-            gameObject.GetComponent<Renderer>().material.color = amber;
+            currentColor = red;
         }
-        else
+        else if (colorType == ColorTypes.Blue)
         {
-            gameObject.GetComponent<Renderer>().material.color = cyan;
+            currentColor = blue;
         }
+        
+        gameObject.GetComponent<Renderer>().material.color = currentColor;
     }
 
     // Update is called once per frame
@@ -28,9 +31,9 @@ public class ObstacleMovement : MonoBehaviour
     {
         transform.position = Vector2.MoveTowards(transform.position, Vector2.zero, speed * Time.deltaTime);
 
-        if (transform.position.x == 0 && transform.position.y == 0)
-        {
-            Destroy(gameObject);
-        }
+        //if (transform.position.x == 0 && transform.position.y == 0)
+        //{
+        //    Destroy(gameObject);
+        //}
     }
 }

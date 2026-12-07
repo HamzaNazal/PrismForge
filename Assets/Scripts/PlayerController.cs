@@ -3,7 +3,11 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public float speed;
+    public float currentSpeed;
+    private float maxSpeed = 450f;
+    private float targetSpeed = 450f;
+    private float acceleration = 0.045f;
+    private float velocity = 0f;
 
     // Update is called once per frame
     void Update()
@@ -12,13 +16,19 @@ public class PlayerController : MonoBehaviour
         {
             if (Pointer.current.position.ReadValue().x < Screen.width / 2)
             {
-                gameObject.transform.Rotate(Vector3.forward, speed * Time.deltaTime);
+                targetSpeed = maxSpeed;
             }
             else
             {
-                gameObject.transform.Rotate(Vector3.back, speed * Time.deltaTime);
+                targetSpeed = -maxSpeed;
             }
         }
+        else
+        {
+            targetSpeed = 0;
+        }
+        currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref velocity, acceleration);
+        gameObject.transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
 
     }
 }
