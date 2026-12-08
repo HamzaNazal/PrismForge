@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class DetectionSystem : MonoBehaviour
 {
+
+    public GameObject obstacleExplosionRed;
+    public GameObject obstacleExplosionBlue;
     public ColorTypes color;
     private Color32 red = new Color32(255, 110, 0, 255);
     private Color32 blue = new Color32(0, 194, 255, 255);
@@ -12,6 +15,16 @@ public class DetectionSystem : MonoBehaviour
 
     private void Start()
     {
+        var mainRed = obstacleExplosionRed.GetComponent<ParticleSystem>().main;
+        Color glowColorRed = mainRed.startColor.color * 2.5f;
+        glowColorRed.a = 1f;
+        mainRed.startColor = glowColorRed;
+        
+        var mainBlue = obstacleExplosionBlue.GetComponent<ParticleSystem>().main;
+        Color glowColorBlue = mainBlue.startColor.color * 2.5f;
+        glowColorBlue.a = 1f;
+        mainBlue.startColor = glowColorBlue;
+        
         spriteRenderer = GetComponent<SpriteRenderer>();
         
         if (color == ColorTypes.Red)
@@ -28,6 +41,21 @@ public class DetectionSystem : MonoBehaviour
         spriteRenderer.color = glowColor;
     }
 
+    private void SpawnParticles(GameObject collision)
+    {
+        Vector2 positon = collision.transform.position;
+        ObstacleMovement obstacleMovement = collision.GetComponent<ObstacleMovement>();
+        
+        if (obstacleMovement.colorType == ColorTypes.Red)
+        {
+            Instantiate(obstacleExplosionRed, positon, Quaternion.identity);
+        }
+        else if (obstacleMovement.colorType == ColorTypes.Blue)
+        {
+            Instantiate(obstacleExplosionBlue, positon, Quaternion.identity);
+        }
+    }
+    
     public void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Obstacle"))
@@ -36,14 +64,14 @@ public class DetectionSystem : MonoBehaviour
             if (obstacleMovement.colorType == color)
             {
                 Debug.Log("Amazing!");
-                Destroy(collision.gameObject);
             }
             else
             {
-                Destroy(collision.gameObject);
-                // Destroy(gameObject);
                 Debug.Log("You lost");
             }
+
+            SpawnParticles(collision.gameObject);
+            Destroy(collision.gameObject);
         }
     }
 
