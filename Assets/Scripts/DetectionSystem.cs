@@ -16,12 +16,12 @@ public class DetectionSystem : MonoBehaviour
     private void Start()
     {
         var mainRed = obstacleExplosionRed.GetComponent<ParticleSystem>().main;
-        Color glowColorRed = mainRed.startColor.color * 2.5f;
+        Color glowColorRed = mainRed.startColor.color * 3.5f;
         glowColorRed.a = 1f;
         mainRed.startColor = glowColorRed;
         
         var mainBlue = obstacleExplosionBlue.GetComponent<ParticleSystem>().main;
-        Color glowColorBlue = mainBlue.startColor.color * 2.5f;
+        Color glowColorBlue = mainBlue.startColor.color * 3.5f;
         glowColorBlue.a = 1f;
         mainBlue.startColor = glowColorBlue;
         
@@ -63,10 +63,14 @@ public class DetectionSystem : MonoBehaviour
             ObstacleMovement obstacleMovement = collision.gameObject.GetComponent<ObstacleMovement>();
             if (obstacleMovement.colorType == color)
             {
+                int points = Mathf.RoundToInt(20 * obstacleMovement.transform.localScale.x);
+                ScoreSystemScript.Instance.AddScore(points);
                 Debug.Log("Amazing!");
             }
             else
             {
+                int points = Mathf.RoundToInt(10 * obstacleMovement.transform.localScale.x);
+                ScoreSystemScript.Instance.LoseScore(points);
                 Debug.Log("You lost");
             }
 

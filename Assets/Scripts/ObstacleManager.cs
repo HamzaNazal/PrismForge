@@ -5,7 +5,7 @@ using Random = UnityEngine.Random;
 public class ObstacleManager : MonoBehaviour
 {
     private GameObject obstaclePrefab;
-    private float spawnInterval = 2.5f;
+    private float spawnInterval = 1.75f;
     
     public List<GameObject> obstacles;
     

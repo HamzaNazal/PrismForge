@@ -9,6 +9,8 @@ public class PlayerController : MonoBehaviour
     private float acceleration = 0.045f;
     private float velocity = 0f;
 
+    public GameObject faintPrism;
+
     // Update is called once per frame
     void Update()
     {
@@ -28,7 +30,8 @@ public class PlayerController : MonoBehaviour
             targetSpeed = 0;
         }
         currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref velocity, acceleration);
+        
         gameObject.transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
-
+        faintPrism.transform.Rotate(Vector3.forward, currentSpeed/80 * Time.deltaTime);
     }
 }
