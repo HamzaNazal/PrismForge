@@ -1,11 +1,18 @@
 using System;
+using System.Reflection.Metadata;
 using UnityEngine;
 
 public class DetectionSystem : MonoBehaviour
 {
+    private AudioSource audioSource;
+    public AudioClip explosionSFX;
 
+    public GameObject prism;
+    
+    public GameObject deathExplosion;
     public GameObject obstacleExplosionRed;
     public GameObject obstacleExplosionBlue;
+    
     public ColorTypes color;
     private Color32 red = new Color32(255, 110, 0, 255);
     private Color32 blue = new Color32(0, 194, 255, 255);
@@ -15,6 +22,8 @@ public class DetectionSystem : MonoBehaviour
 
     private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
+        
         var mainRed = obstacleExplosionRed.GetComponent<ParticleSystem>().main;
         Color glowColorRed = mainRed.startColor.color * 3.5f;
         glowColorRed.a = 1f;
@@ -40,7 +49,21 @@ public class DetectionSystem : MonoBehaviour
         glowColor.a = 1f;
         spriteRenderer.color = glowColor;
     }
+    
+    void PlayExplosion()
+    {
+        audioSource.clip = explosionSFX;
+        audioSource.Play();
+    }
 
+    private void Death()
+    {
+        Vector2 pos = new Vector2(0, 0);
+        Instantiate(deathExplosion, pos, Quaternion.identity);
+        
+        Destroy(prism);
+    }
+    
     private void SpawnParticles(GameObject collision)
     {
         Vector2 positon = collision.transform.position;
@@ -69,11 +92,10 @@ public class DetectionSystem : MonoBehaviour
             }
             else
             {
-                int points = Mathf.RoundToInt(10 * obstacleMovement.transform.localScale.x);
-                ScoreSystemScript.Instance.LoseScore(points);
-                Debug.Log("You lost");
+                Death();
             }
 
+            PlayExplosion();
             SpawnParticles(collision.gameObject);
             Destroy(collision.gameObject);
         }

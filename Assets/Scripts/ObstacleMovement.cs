@@ -52,9 +52,9 @@ public class ObstacleMovement : MonoBehaviour
         currentSpeed = Mathf.SmoothDamp(currentSpeed, maxSpeed, ref velocity, acceleration);
         transform.position = Vector2.MoveTowards(transform.position, Vector2.zero, currentSpeed * Time.deltaTime);
 
-        //if (transform.position.x == 0 && transform.position.y == 0)
-        //{
-        //    Destroy(gameObject);
-        //}
+        if (transform.position.x == 0 && transform.position.y == 0)
+        {
+            Destroy(gameObject);
+        }
     }
 }

@@ -10,8 +10,7 @@ public class PlayerController : MonoBehaviour
     private float velocity = 0f;
 
     public GameObject faintPrism;
-
-    // Update is called once per frame
+    
     void Update()
     {
         if (Pointer.current.press.isPressed)
