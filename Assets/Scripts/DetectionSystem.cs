@@ -9,6 +9,7 @@ public class DetectionSystem : MonoBehaviour
     public AudioClip deathSFX;
 
     public GameObject prism;
+    public GameObject faintPrism;
     
     public GameObject deathExplosion;
     public GameObject obstacleExplosionRed;
@@ -67,7 +68,9 @@ public class DetectionSystem : MonoBehaviour
         deathExplosion.GetComponent<AudioSource>().clip = deathSFX;
         Instantiate(deathExplosion, pos, Quaternion.identity);
         ObstacleManager.Instance.CancelInvoke();
-        cameraScript.Shake(0.25f, 0.2f);
+        cameraScript.Shake(0.3f, 0.3f);
+        cameraScript.GameOver();
+        Destroy(faintPrism);
         Destroy(prism);
     }
     
@@ -96,6 +99,7 @@ public class DetectionSystem : MonoBehaviour
                 int points = Mathf.RoundToInt(20 * obstacleMovement.transform.localScale.x);
                 ScoreSystemScript.Instance.AddScore(points);
                 
+                cameraScript.Shake(0.1f, 0.1f);
                 playerController.Punch();
                 PlayExplosion();
                 SpawnParticles(collision.gameObject);

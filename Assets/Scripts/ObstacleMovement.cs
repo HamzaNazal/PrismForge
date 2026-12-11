@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class ObstacleMovement : MonoBehaviour
 {
+    public GameObject explosionParticlesRed;
+    public GameObject explosionParticlesBlue;
+    
     public ColorTypes colorType;
     private Color currentColor;
     private Color32 red = new Color32(255, 110, 0, 255);
@@ -54,6 +57,13 @@ public class ObstacleMovement : MonoBehaviour
 
         if (transform.position.x == 0 && transform.position.y == 0)
         {
+            GameObject particles = explosionParticlesRed;
+            if (colorType == ColorTypes.Blue)
+            {
+                particles = explosionParticlesBlue;
+            }
+            
+            Instantiate(particles, transform.position, transform.rotation);
             Destroy(gameObject);
         }
     }

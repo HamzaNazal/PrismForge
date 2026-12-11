@@ -1,7 +1,11 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
 
 public class CameraScript : MonoBehaviour
 {
+    public Animator animator;
+    
     private AudioSource audioSource;
     public AudioClip ambience;
 
@@ -39,16 +43,21 @@ public class CameraScript : MonoBehaviour
             transform.localPosition = originalPos;
         }
     }
-
-    public void StopAfterCurrentLoop()
-    {
-        // Disables looping while letting the current pass finish
-        audioSource.loop = false;
-    }
     
     public void Shake(float duration, float magnitude)
     {
         shakeTimer = duration;
         shakeMagnitude = magnitude;
+    }
+    
+    public void GameOver()
+    {
+        animator.SetTrigger("GameOver");
+    }
+    
+    public void ResetCurrentScene()
+    {
+        // Reloads the currently active scene
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

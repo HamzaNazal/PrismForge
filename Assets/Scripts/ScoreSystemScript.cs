@@ -7,6 +7,7 @@ public class ScoreSystemScript : MonoBehaviour
     
     public int score = 0;
     public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI finalScoreText;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +19,7 @@ public class ScoreSystemScript : MonoBehaviour
     void Update()
     {
         scoreText.text = score.ToString();
+        finalScoreText.text = $"Score: {score}";
     }
 
     public void AddScore(int points)

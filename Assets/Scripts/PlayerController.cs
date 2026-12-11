@@ -40,20 +40,31 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            targetSpeed = 0;
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+            {
+                targetSpeed = maxSpeed;
+            }
+            else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+            {
+                targetSpeed = -maxSpeed;
+            }
+            else
+            {
+                targetSpeed = 0;
+            }
         }
         currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref velocity, acceleration);
         
         gameObject.transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
         faintPrism.transform.Rotate(Vector3.forward, currentSpeed/80 * Time.deltaTime);
         
-        audioSource.volume = Mathf.Lerp(0, 0.4f, currentSpeed);
+        audioSource.volume = Mathf.Lerp(0, 0.35f, currentSpeed);
         
         transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 12);
     }
 
     public void Punch()
     {
-        transform.localScale = originalScale * 1.2f;
+        transform.localScale = originalScale * 1.15f;
     }
 }
