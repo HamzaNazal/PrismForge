@@ -6,13 +6,20 @@ public class ObstacleManager : MonoBehaviour
 {
     private GameObject obstaclePrefab;
     private float spawnInterval = 1.75f;
+
+    private GameObject prism;
     
     public List<GameObject> obstacles;
+    
+    public static ObstacleManager Instance;
+
+    void Awake() => Instance = this;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         InvokeRepeating("SpawnObstacle", 0, spawnInterval);
+        prism = GameObject.Find("Prism");
     }
     
     void SpawnObstacle()
@@ -39,4 +46,5 @@ public class ObstacleManager : MonoBehaviour
         Vector2 position = new Vector2(x, y);
         Instantiate(obstaclePrefab, position, Quaternion.identity);
     }
+
 }

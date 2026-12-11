@@ -6,6 +6,7 @@ public class DetectionSystem : MonoBehaviour
 {
     private AudioSource audioSource;
     public AudioClip explosionSFX;
+    public AudioClip deathSFX;
 
     public GameObject prism;
     
@@ -19,9 +20,13 @@ public class DetectionSystem : MonoBehaviour
     private Color currentColor;
     
     private SpriteRenderer spriteRenderer;
-
+    private PlayerController playerController;
+    private CameraScript cameraScript;
+    
     private void Start()
     {
+        cameraScript = GameObject.Find("Main Camera").GetComponent<CameraScript>();
+        playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
         audioSource = GetComponent<AudioSource>();
         
         var mainRed = obstacleExplosionRed.GetComponent<ParticleSystem>().main;
@@ -59,8 +64,10 @@ public class DetectionSystem : MonoBehaviour
     private void Death()
     {
         Vector2 pos = new Vector2(0, 0);
+        deathExplosion.GetComponent<AudioSource>().clip = deathSFX;
         Instantiate(deathExplosion, pos, Quaternion.identity);
-        
+        ObstacleManager.Instance.CancelInvoke();
+        cameraScript.Shake(0.25f, 0.2f);
         Destroy(prism);
     }
     
@@ -88,16 +95,17 @@ public class DetectionSystem : MonoBehaviour
             {
                 int points = Mathf.RoundToInt(20 * obstacleMovement.transform.localScale.x);
                 ScoreSystemScript.Instance.AddScore(points);
-                Debug.Log("Amazing!");
+                
+                playerController.Punch();
+                PlayExplosion();
+                SpawnParticles(collision.gameObject);
+                Destroy(collision.gameObject);
             }
             else
             {
                 Death();
             }
-
-            PlayExplosion();
-            SpawnParticles(collision.gameObject);
-            Destroy(collision.gameObject);
+            
         }
     }
 

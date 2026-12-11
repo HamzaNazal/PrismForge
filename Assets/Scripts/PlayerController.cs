@@ -3,13 +3,27 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    private AudioSource audioSource;
+    public AudioClip electricHumSFX;
+    
     private float currentSpeed;
     private float maxSpeed = 455f;
     private float targetSpeed = 450f;
     private float acceleration = 0.045f;
     private float velocity = 0f;
+    
+    private Vector3 originalScale;
 
     public GameObject faintPrism;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+        audioSource.clip = electricHumSFX;
+        audioSource.loop = true;
+        audioSource.Play();
+        originalScale = gameObject.transform.localScale;
+    }
     
     void Update()
     {
@@ -32,5 +46,14 @@ public class PlayerController : MonoBehaviour
         
         gameObject.transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
         faintPrism.transform.Rotate(Vector3.forward, currentSpeed/80 * Time.deltaTime);
+        
+        audioSource.volume = Mathf.Lerp(0, 0.4f, currentSpeed);
+        
+        transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 12);
+    }
+
+    public void Punch()
+    {
+        transform.localScale = originalScale * 1.2f;
     }
 }
