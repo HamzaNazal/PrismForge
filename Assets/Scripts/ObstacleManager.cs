@@ -4,24 +4,38 @@ using Random = UnityEngine.Random;
 
 public class ObstacleManager : MonoBehaviour
 {
-    private GameObject obstaclePrefab;
-    private float spawnInterval = 1.75f;
+    private float minSpawnRate = 1.13f;
+    private float rampUpSpeed = 0.0003f;
+    
+    private float currentSpawnRate;
+    private float spawnTimer;
 
     private GameObject prism;
     
+    private GameObject obstaclePrefab;
     public List<GameObject> obstacles;
     
     public static ObstacleManager Instance;
 
     void Awake() => Instance = this;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        InvokeRepeating("SpawnObstacle", 0, spawnInterval);
         prism = GameObject.Find("Prism");
+        currentSpawnRate = 2;
     }
-    
+
+    void Update()
+    {
+        currentSpawnRate = Mathf.Max(minSpawnRate, currentSpawnRate - (rampUpSpeed * Time.deltaTime));
+        
+        spawnTimer -= Time.deltaTime;
+        if (spawnTimer <= 0f && prism != null)
+        {
+            SpawnObstacle();
+            spawnTimer = currentSpawnRate;
+        }
+    }
     void SpawnObstacle()
     {
         obstaclePrefab = obstacles[Random.Range(0, obstacles.Count)];
