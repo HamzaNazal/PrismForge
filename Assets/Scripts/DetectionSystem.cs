@@ -40,11 +40,11 @@ public class DetectionSystem : MonoBehaviour
         
         spriteRenderer = GetComponent<SpriteRenderer>();
         
-        if (color == ColorTypes.Red)
+        if (color == ColorTypes.First)
         {
             currentColor = GameColors.firstColor;
         }
-        else if (color == ColorTypes.Blue)
+        else if (color == ColorTypes.Second)
         {
             currentColor = GameColors.secondColor;
         }
@@ -68,8 +68,8 @@ public class DetectionSystem : MonoBehaviour
         ObstacleManager.Instance.CancelInvoke();
         cameraScript.Shake(0.3f, 0.3f);
         cameraScript.GameOver();
-        Destroy(faintPrism);
         Destroy(prism);
+        Destroy(faintPrism);
     }
     
     private void SpawnParticles(GameObject collision)
@@ -77,11 +77,11 @@ public class DetectionSystem : MonoBehaviour
         Vector2 positon = collision.transform.position;
         ObstacleMovement obstacleMovement = collision.GetComponent<ObstacleMovement>();
         
-        if (obstacleMovement.colorType == ColorTypes.Red)
+        if (obstacleMovement.colorType == ColorTypes.First)
         {
             Instantiate(obstacleExplosionRed, positon, Quaternion.identity);
         }
-        else if (obstacleMovement.colorType == ColorTypes.Blue)
+        else if (obstacleMovement.colorType == ColorTypes.Second)
         {
             Instantiate(obstacleExplosionBlue, positon, Quaternion.identity);
         }

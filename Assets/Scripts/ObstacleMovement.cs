@@ -31,11 +31,11 @@ public class ObstacleMovement : MonoBehaviour
         
         colorType = (ColorTypes)Random.Range(0, 2);
         
-        if (colorType == ColorTypes.Red)
+        if (colorType == ColorTypes.First)
         {
             currentColor = GameColors.firstColor;
         }
-        else if (colorType == ColorTypes.Blue)
+        else if (colorType == ColorTypes.Second)
         {
             currentColor = GameColors.secondColor;
         }
@@ -56,7 +56,7 @@ public class ObstacleMovement : MonoBehaviour
         if (transform.position.x == 0 && transform.position.y == 0)
         {
             GameObject particles = explosionParticlesRed;
-            if (colorType == ColorTypes.Blue)
+            if (colorType == ColorTypes.Second)
             {
                 particles = explosionParticlesBlue;
             }

@@ -7,9 +7,6 @@ using Random = UnityEngine.Random;
 public class CameraScript : MonoBehaviour
 {
     public Animator animator;
-    
-    private AudioSource audioSource;
-    public AudioClip ambience;
 
     private Vector3 originalPos;
     private float shakeTimer = 0f;
@@ -30,18 +27,12 @@ public class CameraScript : MonoBehaviour
     void Awake()
     {
         originalPos = transform.localPosition;
-        
-        audioSource = GetComponent<AudioSource>();
-        audioSource.clip = ambience;
-        audioSource.loop = true;
-        
         buttonImage = pauseButton.GetComponent<Image>();
     }
 
     void Start()
     {
         prism = GameObject.Find("Prism");
-        audioSource.Play();
     }
 
     void Update()
@@ -67,9 +58,13 @@ public class CameraScript : MonoBehaviour
         {
             if (Keyboard.current.pKey.wasPressedThisFrame)
             {
-                ButtonManager.Instance.Click();
                 PauseGame();
             }
+        }
+
+        if (Keyboard.current.pKey.wasPressedThisFrame)
+        {
+            ButtonManager.Instance.Click();
         }
     }
     
@@ -84,16 +79,6 @@ public class CameraScript : MonoBehaviour
         animator.SetTrigger("GameOver");
     }
     
-    public void ResetCurrentScene()
-    {
-        SceneManager.LoadScene(0);
-    }
-
-    public void HomeScene()
-    {
-        SceneManager.LoadScene(1);
-    }
-    
     public void PauseGame()
     {
         if (prism != null)
@@ -104,7 +89,7 @@ public class CameraScript : MonoBehaviour
             {
                 buttonImage.sprite = pausedSprite;
                 Time.timeScale = 0f;
-                audioSource.Pause();
+                BackgroundMusic.Instance.audioSource.Pause();
                 shakeTimer = 0f;
                 pauseText.SetActive(true);
             }
@@ -112,7 +97,7 @@ public class CameraScript : MonoBehaviour
             {
                 buttonImage.sprite = unpausedSprite;
                 Time.timeScale = 1f;
-                audioSource.UnPause();
+                BackgroundMusic.Instance.audioSource.UnPause();
                 pauseText.SetActive(false);
             }
         }
@@ -120,7 +105,7 @@ public class CameraScript : MonoBehaviour
         {
             buttonImage.sprite = lockedSprite;
             Time.timeScale = 1f;
-            audioSource.UnPause();
+            BackgroundMusic.Instance.audioSource.UnPause();
             pauseText.SetActive(false);
         }
     }

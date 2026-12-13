@@ -15,17 +15,24 @@ public class PlayerController : MonoBehaviour
     private Vector3 originalScale;
 
     public GameObject faintPrism;
+    public GameObject deathParticles;
 
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
-        audioSource.clip = electricHumSFX;
-        audioSource.loop = true;
-        audioSource.Play();
+        if (electricHumSFX != null && audioSource != null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            audioSource.clip = electricHumSFX;
+            audioSource.loop = true;
+            audioSource.Play();
+        }
         originalScale = gameObject.transform.localScale;
+        
+        var deathParticlesMain = deathParticles.GetComponent<ParticleSystem>().main;
+        deathParticlesMain.startColor = new ParticleSystem.MinMaxGradient(GameColors.firstColor, GameColors.secondColor);
     }
     
-    void Update()
+    void LateUpdate()
     {
         if (Pointer.current.press.isPressed)
         {
@@ -57,8 +64,11 @@ public class PlayerController : MonoBehaviour
         
         gameObject.transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
         faintPrism.transform.Rotate(Vector3.forward, currentSpeed/80 * Time.deltaTime);
-        
-        audioSource.volume = Mathf.Lerp(0, 0.35f, Mathf.Abs(currentSpeed));
+
+        if (electricHumSFX != null && audioSource != null)
+        {
+            audioSource.volume = Mathf.Lerp(0, 0.3f, Mathf.Abs(currentSpeed));
+        }
         
         transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 12);
     }
