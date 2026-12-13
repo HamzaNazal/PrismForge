@@ -7,8 +7,6 @@ public class ObstacleMovement : MonoBehaviour
     
     public ColorTypes colorType;
     private Color currentColor;
-    private Color32 red = new Color32(255, 110, 0, 255);
-    private Color32 blue = new Color32(0, 194, 255, 255);
 
     private float currentSpeed = 1;
     private float maxSpeed = 7;
@@ -35,11 +33,11 @@ public class ObstacleMovement : MonoBehaviour
         
         if (colorType == ColorTypes.Red)
         {
-            currentColor = red;
+            currentColor = GameColors.firstColor;
         }
         else if (colorType == ColorTypes.Blue)
         {
-            currentColor = blue;
+            currentColor = GameColors.secondColor;
         }
         
         Color glowColor = currentColor * 2.1f;

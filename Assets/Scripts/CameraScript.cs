@@ -86,10 +86,14 @@ public class CameraScript : MonoBehaviour
     
     public void ResetCurrentScene()
     {
-        // Reloads the currently active scene
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(0);
     }
 
+    public void HomeScene()
+    {
+        SceneManager.LoadScene(1);
+    }
+    
     public void PauseGame()
     {
         if (prism != null)

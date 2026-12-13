@@ -10,6 +10,9 @@ public class BackgroundColorCycler : MonoBehaviour
     private int nextColorIndex = 1;
     private float transitionProgress = 0f;
 
+    public Material firstTint;
+    public Material secondTint;
+
     void Start()
     {
         mainCam = Camera.main;
@@ -29,5 +32,8 @@ public class BackgroundColorCycler : MonoBehaviour
             currentColorIndex = nextColorIndex;
             nextColorIndex = (nextColorIndex + 1) % colors.Length;
         }
+        
+        firstTint.color = GameColors.firstColor;
+        secondTint.color = GameColors.secondColor;
     }
 }

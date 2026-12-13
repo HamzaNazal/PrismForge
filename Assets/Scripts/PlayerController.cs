@@ -58,13 +58,13 @@ public class PlayerController : MonoBehaviour
         gameObject.transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
         faintPrism.transform.Rotate(Vector3.forward, currentSpeed/80 * Time.deltaTime);
         
-        audioSource.volume = Mathf.Lerp(0, 0.35f, currentSpeed);
+        audioSource.volume = Mathf.Lerp(0, 0.35f, Mathf.Abs(currentSpeed));
         
         transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 12);
     }
 
     public void Punch()
     {
-        transform.localScale = originalScale * 1.15f;
+        transform.localScale = originalScale * 1.2f;
     }
 }

@@ -16,8 +16,6 @@ public class DetectionSystem : MonoBehaviour
     public GameObject obstacleExplosionBlue;
     
     public ColorTypes color;
-    private Color32 red = new Color32(255, 110, 0, 255);
-    private Color32 blue = new Color32(0, 194, 255, 255);
     private Color currentColor;
     
     private SpriteRenderer spriteRenderer;
@@ -44,11 +42,11 @@ public class DetectionSystem : MonoBehaviour
         
         if (color == ColorTypes.Red)
         {
-            currentColor = red;
+            currentColor = GameColors.firstColor;
         }
         else if (color == ColorTypes.Blue)
         {
-            currentColor = blue;
+            currentColor = GameColors.secondColor;
         }
 
         Color glowColor = currentColor * 1.75f;
