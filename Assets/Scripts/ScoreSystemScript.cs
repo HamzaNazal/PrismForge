@@ -15,7 +15,9 @@ public class ScoreSystemScript : MonoBehaviour
     void Start()
     {
         Instance = this;
-        highScore = PlayerPrefs.GetInt("HighScore");
+        if (GameColors.currentDifficultyIndex == 0) { highScore = PlayerPrefs.GetInt("EasyHighScore"); }
+        else if (GameColors.currentDifficultyIndex == 1) { highScore = PlayerPrefs.GetInt("MediumHighScore"); }
+        else if (GameColors.currentDifficultyIndex == 2) { highScore = PlayerPrefs.GetInt("HardHighScore"); }
         UpdateHighScoreUI();
     }
 
@@ -28,7 +30,9 @@ public class ScoreSystemScript : MonoBehaviour
         if (score > highScore)
         {
             highScore = score;
-            PlayerPrefs.SetInt("HighScore", highScore);
+            if (GameColors.currentDifficultyIndex == 0) { PlayerPrefs.SetInt("EasyHighScore", highScore); }
+            else if (GameColors.currentDifficultyIndex == 1) { PlayerPrefs.SetInt("MediumHighScore", highScore); }
+            else if (GameColors.currentDifficultyIndex == 2) { PlayerPrefs.SetInt("HardHighScore", highScore); }
             UpdateHighScoreUI();
         }
     }

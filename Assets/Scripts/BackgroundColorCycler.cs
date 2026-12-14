@@ -30,11 +30,16 @@ public class BackgroundColorCycler : MonoBehaviour
     {
         mainCam = Camera.main;
         UpdateColors();
+        UpdateMaterials();
     }
 
     void Update()
     {
         if (colors.Length < 2) return;
+
+        if (GameColors.currentDifficultyIndex == 0) { colorChangeSpeed = 0.006f;}
+        else if (GameColors.currentDifficultyIndex == 1) { colorChangeSpeed = 0.012f;}
+        else { colorChangeSpeed = 0.02f;}
         
         transitionProgress += Time.deltaTime * colorChangeSpeed;
         
@@ -48,14 +53,17 @@ public class BackgroundColorCycler : MonoBehaviour
         UpdateColors();
     }
 
+    public void UpdateMaterials()
+    {
+        if (firstTint != null) firstTint.color = GameColors.firstColor;
+        if (secondTint != null) secondTint.color = GameColors.secondColor;
+    }
+
     private void UpdateColors()
     {
         if (colors.Length >= 2)
         {
             mainCam.backgroundColor = Color.Lerp(colors[currentColorIndex], colors[nextColorIndex], transitionProgress);
         }
-
-        firstTint.color = GameColors.firstColor;
-        secondTint.color = GameColors.secondColor;
     }
 }

@@ -19,6 +19,8 @@ public class BackgroundMusic : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         audioSource.clip = music;
         audioSource.loop = true;
+        
+        // DontDestroyOnLoad(gameObject);
     }
     
     void Start() => audioSource.Play();

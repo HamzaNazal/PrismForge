@@ -23,10 +23,25 @@ public class ObstacleMovement : MonoBehaviour
         transform = GetComponent<Transform>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        maxSpeed = Random.Range(11, 15);
-        acceleration = Random.Range(2.5f, 4.1f);
+        if (GameColors.currentDifficultyIndex == 0)
+        {
+            maxSpeed = Random.Range(7.5f, 12.5f);
+            acceleration = Random.Range(1.6f, 2.4f);
+            size = Random.Range(0.6f, 0.8f);
+        }
+        else if (GameColors.currentDifficultyIndex == 1)
+        {
+            maxSpeed = Random.Range(10f, 15f);
+            acceleration = Random.Range(2.1f, 3f);
+            size = Random.Range(0.5f, 0.65f);
+        }
+        else if (GameColors.currentDifficultyIndex == 2)
+        {
+            maxSpeed = Random.Range(13f, 19f);
+            acceleration = Random.Range(2.8f, 3.9f);
+            size = Random.Range(0.3f, 0.5f);
+        }
         
-        size = Random.Range(0.4f, 0.63f);
         transform.localScale = new Vector3(size, size, 1);
         
         colorType = (ColorTypes)Random.Range(0, 2);

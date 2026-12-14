@@ -5,7 +5,8 @@ using Random = UnityEngine.Random;
 public class ObstacleManager : MonoBehaviour
 {
     private float minSpawnRate = 1.13f;
-    private float rampUpSpeed = 0.0003f;
+    private float maxSpawnRate = 2f;
+    private float rampUpSpeed = 0.003f;
     
     private float currentSpawnRate;
     private float spawnTimer;
@@ -22,7 +23,27 @@ public class ObstacleManager : MonoBehaviour
     void Start()
     {
         prism = GameObject.Find("Prism");
-        currentSpawnRate = 2;
+
+        if (GameColors.currentDifficultyIndex == 0)
+        {
+            maxSpawnRate = 3f;
+            minSpawnRate = 2f;
+            rampUpSpeed = 0.003f;
+        }
+        else if (GameColors.currentDifficultyIndex == 1)
+        {
+            maxSpawnRate = 2f;
+            minSpawnRate = 1.5f;
+            rampUpSpeed = 0.004f;
+        }
+        else
+        {
+            maxSpawnRate = 1.5f;
+            minSpawnRate = 0.9f;
+            rampUpSpeed = 0.006f;
+        }
+        
+        currentSpawnRate = maxSpawnRate;
     }
 
     void Update()
