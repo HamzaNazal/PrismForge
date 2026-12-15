@@ -26,6 +26,9 @@ public class BackgroundColorCycler : MonoBehaviour
     public Material firstTint;
     public Material secondTint;
 
+    public Material firstTintOriginal;
+    public Material secondTintOriginal;
+
     void Start()
     {
         mainCam = Camera.main;
@@ -57,6 +60,9 @@ public class BackgroundColorCycler : MonoBehaviour
     {
         if (firstTint != null) firstTint.color = GameColors.firstColor;
         if (secondTint != null) secondTint.color = GameColors.secondColor;
+
+        if (firstTintOriginal != null) firstTint.color = firstTintOriginal.color * 1.75f;
+        if (secondTintOriginal != null) secondTint.color = secondTintOriginal.color * 1.75f;
     }
 
     private void UpdateColors()

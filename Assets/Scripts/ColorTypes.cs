@@ -8,21 +8,24 @@ public enum ColorTypes
 
 public static class GameColors
 {
-    public static readonly Color Blue = new Color32(0, 194, 255, 255);
-    public static readonly Color Red = new Color32(255, 65, 0, 255);
-    public static readonly Color Purple = new Color32(100, 0, 235, 255);
-    public static readonly Color Yellow = new Color32(255, 215, 0, 255);
-    public static readonly Color Orange =  new Color32(255, 100, 0, 255);
-    public static readonly Color Green =  new Color32(0, 205, 0, 255);
+    public static readonly Color Blue      = new Color32(0, 35, 195, 255);
+    public static readonly Color Red       = new Color32(255, 12, 12, 255);
+    public static readonly Color Purple    = new Color32(60, 0, 185, 255);
+    public static readonly Color Yellow    = new Color32(255, 210, 0, 255);
+    public static readonly Color Orange    = new Color32(255, 75, 0, 255);
+    public static readonly Color Green     = new Color32(15, 235, 35, 255);
+    public static readonly Color Pink      = new Color32(255, 75, 145, 255);
+    public static readonly Color Turquoise = new Color32(0, 235, 195, 255);
+    public static readonly Color White     = new Color32(190, 195, 210, 255);
     
     public static Color[] colors = new Color[]
     {
-        Blue, Red, Purple, Yellow, Orange, Green
+        Blue, Red, Purple, Yellow, Orange, Green, Pink, Turquoise, White
     };
     
     public static string[] colorNames = new string[]
     {
-        "Blue", "Red", "Purple", "Yellow", "Orange", "Green"
+        "Blue", "Red", "Purple", "Yellow", "Orange", "Green", "Pink", "Turquoise", "White"
     };
 
     public static string[] difficulties = new string[]

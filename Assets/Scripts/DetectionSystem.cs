@@ -16,7 +16,6 @@ public class DetectionSystem : MonoBehaviour
     public GameObject obstacleExplosionBlue;
     
     public ColorTypes color;
-    private Color currentColor;
     
     private SpriteRenderer spriteRenderer;
     private PlayerController playerController;
@@ -24,6 +23,8 @@ public class DetectionSystem : MonoBehaviour
     
     private void Start()
     {
+        GameObject.Find("Main Camera").GetComponent<BackgroundColorCycler>().UpdateMaterials();
+        
         cameraScript = GameObject.Find("Main Camera").GetComponent<CameraScript>();
         playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
         audioSource = GetComponent<AudioSource>();
@@ -39,19 +40,6 @@ public class DetectionSystem : MonoBehaviour
         mainBlue.startColor = glowColorBlue;
         
         spriteRenderer = GetComponent<SpriteRenderer>();
-        
-        if (color == ColorTypes.First)
-        {
-            currentColor = GameColors.firstColor;
-        }
-        else if (color == ColorTypes.Second)
-        {
-            currentColor = GameColors.secondColor;
-        }
-
-        Color glowColor = currentColor * 1.75f;
-        glowColor.a = 1f;
-        spriteRenderer.color = glowColor;
     }
     
     void PlayExplosion()
@@ -94,8 +82,7 @@ public class DetectionSystem : MonoBehaviour
             ObstacleMovement obstacleMovement = collision.gameObject.GetComponent<ObstacleMovement>();
             if (obstacleMovement.colorType == color)
             {
-                int points = Mathf.RoundToInt(20 * obstacleMovement.transform.localScale.x);
-                ScoreSystemScript.Instance.AddScore(points);
+                ScoreSystemScript.Instance.AddScore(1);
                 
                 cameraScript.Shake(0.1f, 0.1f);
                 playerController.Punch();

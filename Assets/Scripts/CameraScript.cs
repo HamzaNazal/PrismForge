@@ -13,7 +13,10 @@ public class CameraScript : MonoBehaviour
     private float shakeMagnitude = 0f;
 
     private GameObject prism;
-
+    public GameObject helpButton;
+    public GameObject instructionsPage;
+    private static bool isHelp = false;
+    
     private static bool isPaused = false;
     public GameObject pauseButton;
     public GameObject pauseText;
@@ -28,11 +31,13 @@ public class CameraScript : MonoBehaviour
     {
         originalPos = transform.localPosition;
         buttonImage = pauseButton.GetComponent<Image>();
+        instructionsPage.SetActive(false);
     }
 
     void Start()
     {
         prism = GameObject.Find("Prism");
+        if (helpButton != null){ helpButton.SetActive(false); }
     }
 
     void Update()
@@ -56,7 +61,7 @@ public class CameraScript : MonoBehaviour
         }
         else
         {
-            if (Keyboard.current.pKey.wasPressedThisFrame)
+            if (Keyboard.current.pKey.wasPressedThisFrame && !isHelp)
             {
                 PauseGame();
             }
@@ -78,6 +83,20 @@ public class CameraScript : MonoBehaviour
     {
         animator.SetTrigger("GameOver");
     }
+
+    public void HelpButton()
+    {
+        isHelp = !isHelp;
+
+        if (isHelp)
+        {
+            instructionsPage.SetActive(true);
+        }
+        else
+        {
+            instructionsPage.SetActive(false);
+        }
+    }
     
     public void PauseGame()
     {
@@ -92,13 +111,16 @@ public class CameraScript : MonoBehaviour
                 BackgroundMusic.Instance.audioSource.Pause();
                 shakeTimer = 0f;
                 pauseText.SetActive(true);
+                
+                if (helpButton != null){ helpButton.SetActive(true); }
             }
-            else
+            else if (!isHelp)
             {
                 buttonImage.sprite = unpausedSprite;
                 Time.timeScale = 1f;
                 BackgroundMusic.Instance.audioSource.UnPause();
                 pauseText.SetActive(false);
+                if (helpButton != null){ helpButton.SetActive(false); }
             }
         }
         else

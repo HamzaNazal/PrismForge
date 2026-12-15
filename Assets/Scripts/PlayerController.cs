@@ -17,8 +17,12 @@ public class PlayerController : MonoBehaviour
     public GameObject faintPrism;
     public GameObject deathParticles;
 
+    private float halfScreenWidth;
+
     void Start()
     {
+        halfScreenWidth = Screen.width % 2;
+        
         if (electricHumSFX != null && audioSource != null)
         {
             audioSource = GetComponent<AudioSource>();
@@ -36,7 +40,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Pointer.current.press.isPressed)
         {
-            if (Pointer.current.position.ReadValue().x < Screen.width / 2)
+            if (Pointer.current.position.ReadValue().x < halfScreenWidth)
             {
                 targetSpeed = maxSpeed;
             }
