@@ -7,11 +7,13 @@ public class ObstacleManager : MonoBehaviour
     private float minSpawnRate = 1.13f;
     private float maxSpawnRate = 2f;
     private float rampUpSpeed = 0.003f;
+    private float radius = 7f;
     
     private float currentSpawnRate;
     private float spawnTimer;
 
     private GameObject prism;
+    private PlayerController playerController;
     
     private GameObject obstaclePrefab;
     public List<GameObject> obstacles;
@@ -23,6 +25,7 @@ public class ObstacleManager : MonoBehaviour
     void Start()
     {
         prism = GameObject.Find("Prism");
+        playerController = prism.GetComponent<PlayerController>();
 
         if (GameColors.currentDifficultyIndex == 0)
         {
@@ -48,7 +51,14 @@ public class ObstacleManager : MonoBehaviour
 
     void Update()
     {
-        currentSpawnRate = Mathf.Max(minSpawnRate, currentSpawnRate - (rampUpSpeed * Time.deltaTime));
+        if (playerController.nova)
+        {
+            currentSpawnRate = 0.4f;
+        }
+        else
+        {
+            currentSpawnRate = Mathf.Max(minSpawnRate, currentSpawnRate - (rampUpSpeed * Time.deltaTime));
+        }
         
         spawnTimer -= Time.deltaTime;
         if (spawnTimer <= 0f && prism != null)
@@ -61,25 +71,14 @@ public class ObstacleManager : MonoBehaviour
     {
         obstaclePrefab = obstacles[Random.Range(0, obstacles.Count)];
         
-        float x = Random.Range(-3.5f, 3.5f);
-        float y = Random.Range(-5.5f, 5.5f);
-        float state = Random.Range(0, 4);
-        if (state == 0)
-        {
-            y = 5.2f;
-        } else if (state == 1)
-        {
-            y = -5.2f;
-        } else if (state == 2)
-        {
-            x = 3.12f;
-        } else if (state == 3)
-        {
-            x = -3.12f;
-        }
-
-        Vector2 position = new Vector2(x, y);
-        Instantiate(obstaclePrefab, position, Quaternion.identity);
+        float randomAngle = Random.Range(0f, Mathf.PI * 2f);
+        
+        float x = Mathf.Cos(randomAngle) * radius;
+        float z = Mathf.Sin(randomAngle) * radius;
+        
+        Vector3 spawnPosition = Vector3.zero + new Vector3(x, z, 0f);
+        
+        Instantiate(obstaclePrefab, spawnPosition, Quaternion.identity);
     }
 
 }

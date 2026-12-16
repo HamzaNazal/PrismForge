@@ -8,39 +8,32 @@ public class ObstacleMovement : MonoBehaviour
     public ColorTypes colorType;
     private Color currentColor;
 
-    private float currentSpeed = 1;
-    private float maxSpeed = 7;
-    private float acceleration = 2;
-    private float velocity = 0f;
+    private float radius = 7f;
+    private float timeDuration = 1.8f;
+    private float speed;
 
     private float size = 0.65f;
     private SpriteRenderer spriteRenderer;
     private new Transform transform;
     
+    private float lineWidth = 0.03f;
+    private LineRenderer lineRenderer;
+    
+    public LayerMask centerLayer;
+    
+    private PlayerController playerController;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
         transform = GetComponent<Transform>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        if (GameColors.currentDifficultyIndex == 0)
-        {
-            maxSpeed = Random.Range(7.5f, 12.5f);
-            acceleration = Random.Range(1.6f, 2.4f);
-            size = Random.Range(0.6f, 0.8f);
-        }
-        else if (GameColors.currentDifficultyIndex == 1)
-        {
-            maxSpeed = Random.Range(10f, 15f);
-            acceleration = Random.Range(2.1f, 3f);
-            size = Random.Range(0.5f, 0.65f);
-        }
-        else if (GameColors.currentDifficultyIndex == 2)
-        {
-            maxSpeed = Random.Range(13f, 19f);
-            acceleration = Random.Range(2.8f, 3.9f);
-            size = Random.Range(0.3f, 0.5f);
-        }
+        speed = radius / timeDuration;
+
+        if (GameColors.currentDifficultyIndex == 0) speed = speed * 0.75f;
+        else if (GameColors.currentDifficultyIndex == 2) speed = speed * 1.35f;
         
         transform.localScale = new Vector3(size, size, 1);
         
@@ -58,15 +51,45 @@ public class ObstacleMovement : MonoBehaviour
         Color glowColor = currentColor * 2.1f;
         glowColor.a = 1f;
         spriteRenderer.color = glowColor;
+        
+        lineRenderer = GetComponent<LineRenderer>();
+        
+        lineRenderer.useWorldSpace = true;
+        
+        lineRenderer.positionCount = 2;
+        
+        lineRenderer.startWidth = lineWidth;
+        lineRenderer.endWidth = lineWidth;
+        
+        Renderer objectRenderer = GetComponent<Renderer>();
+        lineRenderer.sharedMaterial = objectRenderer.sharedMaterial;
+
+        Color lineColor = glowColor;
+        lineColor.a = 0.15f;
+
+        lineRenderer.startColor = lineColor;
+        lineRenderer.endColor = lineColor;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (playerController.nova)
+        {
+            speed = 20f;
+        }
+        else
+        {
+            speed = radius / timeDuration;
+        }
+        
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, -transform.position, radius, centerLayer);
+
+        lineRenderer.SetPosition(0, transform.position);
+        lineRenderer.SetPosition(1, hit.collider != null ? hit.point : Vector2.zero);
+        
         transform.up = -transform.position;
         
-        currentSpeed = Mathf.SmoothDamp(currentSpeed, maxSpeed, ref velocity, acceleration);
-        transform.position = Vector2.MoveTowards(transform.position, Vector2.zero, currentSpeed * Time.deltaTime);
+        transform.position = Vector2.MoveTowards(transform.position, Vector2.zero, speed * Time.deltaTime);
 
         if (transform.position.x == 0 && transform.position.y == 0)
         {

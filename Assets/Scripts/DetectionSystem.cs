@@ -1,5 +1,4 @@
-using System;
-using System.Reflection.Metadata;
+using System.Collections;
 using UnityEngine;
 
 public class DetectionSystem : MonoBehaviour
@@ -17,12 +16,19 @@ public class DetectionSystem : MonoBehaviour
     
     public ColorTypes color;
     
-    private SpriteRenderer spriteRenderer;
     private PlayerController playerController;
     private CameraScript cameraScript;
     
+    public float cornerThreshold = 0.7f;
+    private Vector2[] corners;
+    
+    public Material firstTint;
+    public Material secondTint;
+    
     private void Start()
     {
+        corners = GetComponent<PolygonCollider2D>().points;
+        
         GameObject.Find("Main Camera").GetComponent<BackgroundColorCycler>().UpdateMaterials();
         
         cameraScript = GameObject.Find("Main Camera").GetComponent<CameraScript>();
@@ -38,8 +44,6 @@ public class DetectionSystem : MonoBehaviour
         Color glowColorBlue = mainBlue.startColor.color * 3.5f;
         glowColorBlue.a = 1f;
         mainBlue.startColor = glowColorBlue;
-        
-        spriteRenderer = GetComponent<SpriteRenderer>();
     }
     
     void PlayExplosion()
@@ -58,6 +62,32 @@ public class DetectionSystem : MonoBehaviour
         cameraScript.GameOver();
         Destroy(prism);
         Destroy(faintPrism);
+    }
+
+    void Update()
+    {
+        if (playerController.novaCounter > 15 && !playerController.nova)
+        {
+            cameraScript.Shake(0.2f, 0.2f);
+            StartCoroutine(NovaPrism());
+            playerController.novaCounter = 0;
+        }
+
+        if (playerController.nova)
+        {
+            firstTint.color = Color.white * 1.75f;
+            secondTint.color = Color.white * 1.75f;
+        }
+    }
+
+    IEnumerator NovaPrism()
+    {
+        cameraScript.Shake(0.2f, 0.2f);
+        playerController.Punch(1.5f);
+        playerController.nova = true;
+        yield return new WaitForSeconds(5f);
+        playerController.nova = false;
+        GameObject.Find("Main Camera").GetComponent<BackgroundColorCycler>().UpdateMaterials();
     }
     
     private void SpawnParticles(GameObject collision)
@@ -80,13 +110,44 @@ public class DetectionSystem : MonoBehaviour
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             ObstacleMovement obstacleMovement = collision.gameObject.GetComponent<ObstacleMovement>();
-            if (obstacleMovement.colorType == color)
+            if (obstacleMovement.colorType == color && !playerController.nova)
             {
-                ScoreSystemScript.Instance.AddScore(1);
+                Vector2 touchPoint = collision.ClosestPoint(transform.position);
+                Vector2 localHitPos = transform.InverseTransformPoint(touchPoint);
                 
+                foreach (Vector2 corner in corners)
+                {
+                    if (Vector2.Distance(localHitPos, corner) <= cornerThreshold)
+                    {
+                        playerController.novaCounter += 2;
+                        ScoreSystemScript.Instance.AddScore(2);
+                        cameraScript.Shake(0.14f, 0.14f);
+                        playerController.Punch(1.31f);
+                        PlayExplosion();
+                
+                        SpawnParticles(collision.gameObject);
+                        Destroy(collision.gameObject);
+                        
+                        return;
+                    }
+                }
+                
+                playerController.novaCounter++;
+                ScoreSystemScript.Instance.AddScore(1);
                 cameraScript.Shake(0.1f, 0.1f);
-                playerController.Punch();
+                playerController.Punch(1.15f);
                 PlayExplosion();
+                
+                SpawnParticles(collision.gameObject);
+                Destroy(collision.gameObject);
+            }
+            else if (playerController.nova)
+            {
+                ScoreSystemScript.Instance.AddScore(2);
+                cameraScript.Shake(0.16f, 0.16f);
+                playerController.Punch(1.35f);
+                PlayExplosion();
+                
                 SpawnParticles(collision.gameObject);
                 Destroy(collision.gameObject);
             }

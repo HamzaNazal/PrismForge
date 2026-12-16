@@ -18,14 +18,17 @@ public class PlayerController : MonoBehaviour
     public GameObject deathParticles;
 
     private float halfScreenWidth;
+    
+    public int novaCounter = 0;
+    public bool nova = false;
 
     void Start()
     {
-        halfScreenWidth = Screen.width % 2;
+        halfScreenWidth = Screen.width / 2;
+        audioSource = GetComponent<AudioSource>();
         
         if (electricHumSFX != null && audioSource != null)
         {
-            audioSource = GetComponent<AudioSource>();
             audioSource.clip = electricHumSFX;
             audioSource.loop = true;
             audioSource.Play();
@@ -38,18 +41,21 @@ public class PlayerController : MonoBehaviour
     
     void LateUpdate()
     {
-        if (Pointer.current.press.isPressed)
+        if (Pointer.current != null)
         {
-            if (Pointer.current.position.ReadValue().x < halfScreenWidth)
+            if (Pointer.current.press.isPressed)
             {
-                targetSpeed = maxSpeed;
-            }
-            else
-            {
-                targetSpeed = -maxSpeed;
+                if (Pointer.current.position.ReadValue().x < halfScreenWidth)
+                {
+                    targetSpeed = maxSpeed;
+                }
+                else
+                {
+                    targetSpeed = -maxSpeed;
+                }
             }
         }
-        else
+        if (Keyboard.current != null)
         {
             if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
             {
@@ -77,8 +83,8 @@ public class PlayerController : MonoBehaviour
         transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 12);
     }
 
-    public void Punch()
+    public void Punch(float multiplier = 1.2f)
     {
-        transform.localScale = originalScale * 1.2f;
+        transform.localScale = originalScale * multiplier;
     }
 }

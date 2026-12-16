@@ -65,9 +65,13 @@ public class CameraScript : MonoBehaviour
             {
                 PauseGame();
             }
+            else if (Keyboard.current.hKey.wasPressedThisFrame && isPaused)
+            {
+                HelpButton();
+            }
         }
 
-        if (Keyboard.current.pKey.wasPressedThisFrame)
+        if (Keyboard.current.pKey.wasPressedThisFrame || Keyboard.current.hKey.wasPressedThisFrame)
         {
             ButtonManager.Instance.Click();
         }

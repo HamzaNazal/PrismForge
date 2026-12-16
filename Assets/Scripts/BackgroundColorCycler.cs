@@ -16,7 +16,7 @@ public class BackgroundColorCycler : MonoBehaviour
         new Color(0.00f, 0.00f, 0.01f)
     };
     
-    private float colorChangeSpeed = 0.01f;
+    private float colorChangeSpeed = 0.1f;
 
     private Camera mainCam;
     private static int currentColorIndex = 0;
@@ -28,9 +28,12 @@ public class BackgroundColorCycler : MonoBehaviour
 
     public Material firstTintOriginal;
     public Material secondTintOriginal;
+    
+    private PlayerController playerController;
 
     void Start()
     {
+        playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
         mainCam = Camera.main;
         UpdateColors();
         UpdateMaterials();
@@ -39,10 +42,26 @@ public class BackgroundColorCycler : MonoBehaviour
     void Update()
     {
         if (colors.Length < 2) return;
-
-        if (GameColors.currentDifficultyIndex == 0) { colorChangeSpeed = 0.006f;}
-        else if (GameColors.currentDifficultyIndex == 1) { colorChangeSpeed = 0.012f;}
-        else { colorChangeSpeed = 0.02f;}
+        
+        if (playerController != null)
+        {
+            if (!playerController.nova)
+            {
+                if (GameColors.currentDifficultyIndex == 0) { colorChangeSpeed = 0.06f;}
+                else if (GameColors.currentDifficultyIndex == 2) { colorChangeSpeed = 0.125f;}
+                else { colorChangeSpeed = 0.1f;}
+            }
+            else
+            {
+                colorChangeSpeed = 1f;
+            }
+        }
+        else
+        {
+            if (GameColors.currentDifficultyIndex == 0) { colorChangeSpeed = 0.06f;}
+            else if (GameColors.currentDifficultyIndex == 2) { colorChangeSpeed = 0.125f;}
+            else { colorChangeSpeed = 0.1f;}
+        }
         
         transitionProgress += Time.deltaTime * colorChangeSpeed;
         
@@ -54,6 +73,7 @@ public class BackgroundColorCycler : MonoBehaviour
         }
 
         UpdateColors();
+        Debug.Log(colorChangeSpeed);
     }
 
     public void UpdateMaterials()
