@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 6974588840306216517}
   - component: {fileID: 7798199521936956893}
   - component: {fileID: 5952692491704282752}
-  - component: {fileID: -8352533662253619206}
+  - component: {fileID: 6509660429345309007}
   m_Layer: 0
-  m_Name: Triangular Obstacle
+  m_Name: Duel Obstacle
   m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -108,12 +108,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 668acbbef9a514172997fc4e25900802, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleMovement
+  obstacleType: 0
   explosionParticlesRed: {fileID: 6526951083676197398, guid: b7f9f3b6fc7294da0b70f446d708bcf3, type: 3}
   explosionParticlesBlue: {fileID: 1009801078159232414, guid: 82e4572c73be74c5f8992d6cfdcd4eea, type: 3}
   colorType: 0
   centerLayer:
     serializedVersion: 2
     m_Bits: 8
+  duelObstacle: {fileID: 2595126892459458698}
 --- !u!58 &7798199521936956893
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -177,7 +179,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!120 &-8352533662253619206
+--- !u!120 &6509660429345309007
 LineRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0

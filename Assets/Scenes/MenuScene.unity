@@ -1965,7 +1965,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1009182051}
   - component: {fileID: 1009182055}
-  - component: {fileID: 1009182054}
   - component: {fileID: 1009182053}
   - component: {fileID: 1009182052}
   m_Layer: 0
@@ -2131,26 +2130,6 @@ EdgeCollider2D:
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
   m_UseAdjacentEndPoint: 0
---- !u!114 &1009182054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1009182050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48f4169c24b574e51a2ca1669dd19ad6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectionSystem
-  explosionSFX: {fileID: 8300000, guid: 495ce51bc7e33475594d9fcdc0a1c5f4, type: 3}
-  deathSFX: {fileID: 8300000, guid: 947ab83a587a6447385cd3ab4f62af42, type: 3}
-  prism: {fileID: 108516547}
-  faintPrism: {fileID: 72347625}
-  deathExplosion: {fileID: 5391750075743783164, guid: 422a574cda7524b72b9aba0374386848, type: 3}
-  obstacleExplosionRed: {fileID: 6526951083676197398, guid: b7f9f3b6fc7294da0b70f446d708bcf3, type: 3}
-  obstacleExplosionBlue: {fileID: 1009801078159232414, guid: 82e4572c73be74c5f8992d6cfdcd4eea, type: 3}
-  color: 0
 --- !u!212 &1009182055
 SpriteRenderer:
   serializedVersion: 3
@@ -2875,7 +2854,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1464747283}
   - component: {fileID: 1464747287}
-  - component: {fileID: 1464747286}
   - component: {fileID: 1464747285}
   - component: {fileID: 1464747284}
   m_Layer: 0
@@ -3041,26 +3019,6 @@ EdgeCollider2D:
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
   m_UseAdjacentEndPoint: 0
---- !u!114 &1464747286
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1464747282}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48f4169c24b574e51a2ca1669dd19ad6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectionSystem
-  explosionSFX: {fileID: 8300000, guid: 495ce51bc7e33475594d9fcdc0a1c5f4, type: 3}
-  deathSFX: {fileID: 8300000, guid: 947ab83a587a6447385cd3ab4f62af42, type: 3}
-  prism: {fileID: 108516547}
-  faintPrism: {fileID: 72347625}
-  deathExplosion: {fileID: 5391750075743783164, guid: 422a574cda7524b72b9aba0374386848, type: 3}
-  obstacleExplosionRed: {fileID: 6526951083676197398, guid: b7f9f3b6fc7294da0b70f446d708bcf3, type: 3}
-  obstacleExplosionBlue: {fileID: 1009801078159232414, guid: 82e4572c73be74c5f8992d6cfdcd4eea, type: 3}
-  color: 1
 --- !u!212 &1464747287
 SpriteRenderer:
   serializedVersion: 3

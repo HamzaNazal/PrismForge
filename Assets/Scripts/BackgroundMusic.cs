@@ -10,6 +10,8 @@ public class BackgroundMusic : MonoBehaviour
     private float timer = 0f;
     private float fadeDuration = 5f;
     
+    private PlayerController playerController;
+    
     void Awake()
     {
         Instance = this;
@@ -20,7 +22,7 @@ public class BackgroundMusic : MonoBehaviour
         audioSource.clip = music;
         audioSource.loop = true;
         
-        // DontDestroyOnLoad(gameObject);
+        playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
     }
     
     void Start() => audioSource.Play();
@@ -31,6 +33,18 @@ public class BackgroundMusic : MonoBehaviour
         {
             timer += Time.unscaledDeltaTime;
             audioSource.volume = Mathf.Lerp(0f, 0.3f, timer / fadeDuration);
+        }
+
+        if (playerController != null)
+        {
+            if (playerController.nova)
+            {
+                audioSource.pitch = 1.5f;
+            }
+            else
+            {
+                audioSource.pitch = 1f;
+            }
         }
     }
 

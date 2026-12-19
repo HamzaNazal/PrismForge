@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5952692491704282752}
   - component: {fileID: 6509660429345309007}
   m_Layer: 0
-  m_Name: Rectangular Obstacle
+  m_Name: Stutter Obstacle
   m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

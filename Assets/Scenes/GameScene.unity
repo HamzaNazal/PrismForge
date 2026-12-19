@@ -302,7 +302,7 @@ GameObject:
   - component: {fileID: 56830013}
   m_Layer: 3
   m_Name: Prism
-  m_TagString: Untagged
+  m_TagString: Prism
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4973,8 +4973,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleManager
   obstacles:
   - {fileID: 2595126892459458698, guid: b9a656d983d6d4cd182b633e5f4b4bba, type: 3}
-  - {fileID: 2595126892459458698, guid: aef5362685eb5423d9d6cc8e045ebbf5, type: 3}
   - {fileID: 2595126892459458698, guid: af99cf0d6f4d444e488501412eb2b579, type: 3}
+  - {fileID: 2595126892459458698, guid: aef5362685eb5423d9d6cc8e045ebbf5, type: 3}
+  - {fileID: 2595126892459458698, guid: 7b06da3ba416245809cb08c1b5ba1291, type: 3}
+  - {fileID: 2595126892459458698, guid: 50195f31b43ae435a9f4d1d9da66babb, type: 3}
 --- !u!1 &2048431732
 GameObject:
   m_ObjectHideFlags: 0

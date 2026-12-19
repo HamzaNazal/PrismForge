@@ -66,17 +66,20 @@ public class DetectionSystem : MonoBehaviour
 
     void Update()
     {
-        if (playerController.novaCounter > 15 && !playerController.nova)
+        if (playerController != null)
         {
-            cameraScript.Shake(0.2f, 0.2f);
-            StartCoroutine(NovaPrism());
-            playerController.novaCounter = 0;
-        }
+            if (playerController.novaCounter > 15 && !playerController.nova)
+            {
+                cameraScript.Shake(0.2f, 0.2f);
+                StartCoroutine(NovaPrism());
+                playerController.novaCounter = 0;
+            }
 
-        if (playerController.nova)
-        {
-            firstTint.color = Color.white * 1.75f;
-            secondTint.color = Color.white * 1.75f;
+            if (playerController.nova)
+            {
+                firstTint.color = Color.white * 1.75f;
+                secondTint.color = Color.white * 1.75f;
+            }
         }
     }
 

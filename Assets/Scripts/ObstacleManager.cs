@@ -4,6 +4,15 @@ using Random = UnityEngine.Random;
 
 public class ObstacleManager : MonoBehaviour
 {
+    public enum ObstacleTypes
+    {
+        PhaseShifter,
+        Orbiter,
+        Stutter,
+        Ghost,
+        Duel
+    }
+    
     private float minSpawnRate = 1.13f;
     private float maxSpawnRate = 2f;
     private float rampUpSpeed = 0.003f;
@@ -69,10 +78,13 @@ public class ObstacleManager : MonoBehaviour
     }
     void SpawnObstacle()
     {
-        obstaclePrefab = obstacles[Random.Range(0, obstacles.Count)];
+        int obstacleIndex = Random.Range(0, obstacles.Count); 
+        obstaclePrefab = obstacles[obstacleIndex];
+        ObstacleMovement obstacleMovement = obstaclePrefab.GetComponent<ObstacleMovement>();
+
+        obstacleMovement.obstacleType = (ObstacleTypes)obstacleIndex;
         
         float randomAngle = Random.Range(0f, Mathf.PI * 2f);
-        
         float x = Mathf.Cos(randomAngle) * radius;
         float z = Mathf.Sin(randomAngle) * radius;
         

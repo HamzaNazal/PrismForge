@@ -73,7 +73,6 @@ public class BackgroundColorCycler : MonoBehaviour
         }
 
         UpdateColors();
-        Debug.Log(colorChangeSpeed);
     }
 
     public void UpdateMaterials()
