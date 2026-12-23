@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
     private float acceleration = 0.045f;
     private float velocity = 0f;
     
-    private Vector3 originalScale;
+    public Vector3 originalScale;
 
     public GameObject faintPrism;
     public GameObject deathParticles;

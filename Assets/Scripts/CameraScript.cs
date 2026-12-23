@@ -22,13 +22,17 @@ public class CameraScript : MonoBehaviour
     public GameObject pauseText;
     public Sprite pausedSprite;
     public Sprite unpausedSprite;
-    public Sprite lockedSprite;
 
     private Image buttonImage;
+
+    private float baseOrthoSize;
+    private float targetOrthoSize;
+    private Camera mainCam;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
+        mainCam = Camera.main;
         originalPos = transform.localPosition;
         buttonImage = pauseButton.GetComponent<Image>();
         instructionsPage.SetActive(false);
@@ -36,6 +40,12 @@ public class CameraScript : MonoBehaviour
 
     void Start()
     {
+        if (mainCam != null)
+        {
+            baseOrthoSize = mainCam.orthographicSize;
+            targetOrthoSize = baseOrthoSize;
+        }
+        
         prism = GameObject.Find("Prism");
         if (helpButton != null){ helpButton.SetActive(false); }
     }
@@ -54,11 +64,7 @@ public class CameraScript : MonoBehaviour
             shakeTimer = 0;
             transform.localPosition = originalPos;
         }
-
-        if (prism == null)
-        {
-            buttonImage.sprite = lockedSprite;
-        }
+        
         else
         {
             if (Keyboard.current.pKey.wasPressedThisFrame && !isHelp)
@@ -75,6 +81,19 @@ public class CameraScript : MonoBehaviour
         {
             ButtonManager.Instance.Click();
         }
+        
+        UpdateCameraZoom();
+    }
+    
+    void UpdateCameraZoom()
+    {
+        if (ObstacleManager.Instance == null) return;
+        
+        float t = Mathf.InverseLerp(1f, ObstacleManager.Instance.maxIntensity, ObstacleManager.Instance.intensity);
+        
+        targetOrthoSize = Mathf.Lerp(baseOrthoSize, baseOrthoSize * 0.88f, t);
+        
+        mainCam.orthographicSize = Mathf.Lerp(mainCam.orthographicSize, targetOrthoSize, Time.deltaTime * 8f);
     }
     
     public void Shake(float duration, float magnitude)
@@ -129,7 +148,6 @@ public class CameraScript : MonoBehaviour
         }
         else
         {
-            buttonImage.sprite = lockedSprite;
             Time.timeScale = 1f;
             BackgroundMusic.Instance.audioSource.UnPause();
             pauseText.SetActive(false);

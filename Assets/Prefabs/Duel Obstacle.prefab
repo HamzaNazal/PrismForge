@@ -112,10 +112,6 @@ MonoBehaviour:
   explosionParticlesRed: {fileID: 6526951083676197398, guid: b7f9f3b6fc7294da0b70f446d708bcf3, type: 3}
   explosionParticlesBlue: {fileID: 1009801078159232414, guid: 82e4572c73be74c5f8992d6cfdcd4eea, type: 3}
   colorType: 0
-  centerLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  duelObstacle: {fileID: 2595126892459458698}
 --- !u!58 &7798199521936956893
 CircleCollider2D:
   m_ObjectHideFlags: 0

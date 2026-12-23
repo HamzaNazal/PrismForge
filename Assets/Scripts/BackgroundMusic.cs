@@ -11,6 +11,8 @@ public class BackgroundMusic : MonoBehaviour
     private float fadeDuration = 5f;
     
     private PlayerController playerController;
+
+    private float currentPitch = 1f;
     
     void Awake()
     {
@@ -24,8 +26,11 @@ public class BackgroundMusic : MonoBehaviour
         
         playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
     }
-    
-    void Start() => audioSource.Play();
+
+    void Start()
+    {
+        audioSource.Play(); currentPitch = ObstacleManager.Instance.intensity;    
+    }
     
     void Update()
     {
@@ -39,13 +44,16 @@ public class BackgroundMusic : MonoBehaviour
         {
             if (playerController.nova)
             {
-                audioSource.pitch = 1.5f;
+                
+                audioSource.pitch = Mathf.MoveTowards(audioSource.pitch, currentPitch * 1.5f, Time.deltaTime);
             }
             else
             {
-                audioSource.pitch = 1f;
+                audioSource.pitch = Mathf.MoveTowards(audioSource.pitch, currentPitch, Time.deltaTime);
             }
         }
+        
+        currentPitch = ObstacleManager.Instance.intensity;
     }
 
     public void FadeOut()

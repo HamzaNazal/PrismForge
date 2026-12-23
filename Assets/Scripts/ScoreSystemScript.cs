@@ -11,6 +11,8 @@ public class ScoreSystemScript : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI finalScoreText;
     
+    public bool death = false;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,8 +25,10 @@ public class ScoreSystemScript : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {
-        scoreText.text = score.ToString();
+    { 
+        if (!death) {scoreText.text = score.ToString(); }
+        else {scoreText.text = "0"; }
+        
         finalScoreText.text = $"Score: {score}";
 
         if (score > highScore)

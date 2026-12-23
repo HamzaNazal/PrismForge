@@ -8,7 +8,6 @@ public class DetectionSystem : MonoBehaviour
     public AudioClip deathSFX;
 
     public GameObject prism;
-    public GameObject faintPrism;
     
     public GameObject deathExplosion;
     public GameObject obstacleExplosionRed;
@@ -60,8 +59,8 @@ public class DetectionSystem : MonoBehaviour
         ObstacleManager.Instance.CancelInvoke();
         cameraScript.Shake(0.3f, 0.3f);
         cameraScript.GameOver();
+        ScoreSystemScript.Instance.death = true;
         Destroy(prism);
-        Destroy(faintPrism);
     }
 
     void Update()
@@ -83,13 +82,29 @@ public class DetectionSystem : MonoBehaviour
         }
     }
 
+    void UpdatePlayerScale()
+    {
+        if (playerController != null)
+        {
+            if (playerController.novaCounter < 15 && !playerController.nova)
+            {
+                playerController.originalScale +=  new Vector3(0.025f, 0.025f, 0f);
+            }
+        }
+    }
+
     IEnumerator NovaPrism()
     {
-        cameraScript.Shake(0.2f, 0.2f);
-        playerController.Punch(1.5f);
+        cameraScript.Shake(0.25f, 0.25f);
+        playerController.Punch(1.75f);
         playerController.nova = true;
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(2f);
+        while (GameObject.FindGameObjectsWithTag("Obstacle").Length != 0)
+        {
+            yield return new WaitForSeconds(0.1f);
+        }
         playerController.nova = false;
+        playerController.originalScale = new Vector3(0.95f, 0.95f, 1f);
         GameObject.Find("Main Camera").GetComponent<BackgroundColorCycler>().UpdateMaterials();
     }
     
@@ -122,12 +137,13 @@ public class DetectionSystem : MonoBehaviour
                 {
                     if (Vector2.Distance(localHitPos, corner) <= cornerThreshold)
                     {
+                        UpdatePlayerScale();
                         playerController.novaCounter += 2;
                         ScoreSystemScript.Instance.AddScore(2);
                         cameraScript.Shake(0.14f, 0.14f);
                         playerController.Punch(1.31f);
                         PlayExplosion();
-                
+                        
                         SpawnParticles(collision.gameObject);
                         Destroy(collision.gameObject);
                         
@@ -135,6 +151,7 @@ public class DetectionSystem : MonoBehaviour
                     }
                 }
                 
+                UpdatePlayerScale();
                 playerController.novaCounter++;
                 ScoreSystemScript.Instance.AddScore(1);
                 cameraScript.Shake(0.1f, 0.1f);
@@ -146,7 +163,8 @@ public class DetectionSystem : MonoBehaviour
             }
             else if (playerController.nova)
             {
-                ScoreSystemScript.Instance.AddScore(2);
+                
+                ScoreSystemScript.Instance.AddScore(1);
                 cameraScript.Shake(0.16f, 0.16f);
                 playerController.Punch(1.35f);
                 PlayExplosion();

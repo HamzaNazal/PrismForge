@@ -1,10 +1,24 @@
 using UnityEngine;
-
+using System;
 public enum ColorTypes
 {
     First,
     Second
 }
+
+public static class GameColorsExtensions
+{
+    public static ColorTypes Opposite(this ColorTypes color)
+    {
+        return color switch
+        {
+            ColorTypes.First => ColorTypes.Second,
+            ColorTypes.Second => ColorTypes.First,
+            _ => throw new ArgumentOutOfRangeException(nameof(color), $"No opposite defined for {color}")
+        };
+    }
+}
+
 
 public static class GameColors
 {
@@ -34,9 +48,10 @@ public static class GameColors
     };
     
     public static int currentDifficultyIndex = PlayerPrefs.GetInt("CurrentDifficultyIndex", 0);
-    public static int firstColorIndex = PlayerPrefs.GetInt("FirstColorIndex", 0);
+    public static int firstColorIndex = PlayerPrefs.GetInt("FirstColorIndex", 1);
     public static int secondColorIndex = PlayerPrefs.GetInt("SecondColorIndex", 0);
     
     public static Color firstColor = GameColors.colors[GameColors.firstColorIndex];
     public static Color secondColor = GameColors.colors[GameColors.secondColorIndex];
+    
 }
