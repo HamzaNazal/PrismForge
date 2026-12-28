@@ -6,9 +6,6 @@ public class BackgroundMusic : MonoBehaviour
     public AudioClip music;
     
     public static BackgroundMusic Instance;
-
-    private float timer = 0f;
-    private float fadeDuration = 5f;
     
     private PlayerController playerController;
 
@@ -34,35 +31,25 @@ public class BackgroundMusic : MonoBehaviour
     
     void Update()
     {
-        if (timer < fadeDuration)
-        {
-            timer += Time.unscaledDeltaTime;
-            audioSource.volume = Mathf.Lerp(0f, 0.3f, timer / fadeDuration);
-        }
-
         if (playerController != null)
         {
+            audioSource.volume = Mathf.MoveTowards(audioSource.volume, 0.3f, Time.deltaTime / 2.5f);
+            
             if (playerController.nova)
             {
                 
-                audioSource.pitch = Mathf.MoveTowards(audioSource.pitch, currentPitch * 1.5f, Time.deltaTime);
+                audioSource.pitch = Mathf.MoveTowards(audioSource.pitch, currentPitch * 1.5f, Time.deltaTime / 2f);
             }
             else
             {
-                audioSource.pitch = Mathf.MoveTowards(audioSource.pitch, currentPitch, Time.deltaTime);
+                audioSource.pitch = Mathf.MoveTowards(audioSource.pitch, currentPitch, Time.deltaTime / 2.5f);
             }
+        }
+        else
+        {
+            audioSource.volume = Mathf.MoveTowards(audioSource.volume, 0, Time.deltaTime / 2.5f);
         }
         
         currentPitch = ObstacleManager.Instance.intensity;
-    }
-
-    public void FadeOut()
-    {
-        timer = 0f;
-        while (timer < 0.5f)
-        {
-            timer += Time.unscaledDeltaTime;
-            audioSource.volume = Mathf.Lerp(0.3f, 0f, timer / 0.5f);
-        }
     }
 }

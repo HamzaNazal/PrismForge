@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class ObstacleManager : MonoBehaviour
@@ -100,7 +101,6 @@ public class ObstacleManager : MonoBehaviour
         }
         else
         {
-            // Spawn gaps shrink as intensity climbs
             currentInterval = beatInterval / intensity;
         }
     }

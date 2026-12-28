@@ -29,6 +29,8 @@ public class ObstacleMovement : MonoBehaviour
     private bool hasShifted = false;
     private float pulseTimer = 0f;
     
+    private bool isFading = false;
+    
     void Start()
     {
         centerLayer = LayerMask.GetMask("Prism");
@@ -64,6 +66,8 @@ public class ObstacleMovement : MonoBehaviour
 
     void Update()
     {
+        if (isFading) return;
+        
         if (playerController != null && playerController.nova)
         {
             speed = (radius / timeDuration) * 12.5f * ObstacleManager.Instance.intensity;
@@ -108,7 +112,7 @@ public class ObstacleMovement : MonoBehaviour
             else
             {
                 sColor.a = Mathf.MoveTowards(sColor.a, 1f, 12f * Time.deltaTime);
-                lColor.a = Mathf.MoveTowards(lColor.a, 0.15f, 4f * Time.deltaTime);
+                lColor.a = Mathf.MoveTowards(lColor.a, 3f, 4f * Time.deltaTime);
             }
 
             spriteRenderer.color = sColor;
@@ -151,7 +155,6 @@ public class ObstacleMovement : MonoBehaviour
         if (!hasShifted && Vector2.Distance(transform.position, Vector2.zero) <= 2.75f)
         {
             colorType = (colorType == ColorTypes.First) ? ColorTypes.Second : ColorTypes.First;
-            speed = (radius / timeDuration) * 0.9f * ObstacleManager.Instance.intensity;
             
             if (audioSource != null)
             {
@@ -175,9 +178,52 @@ public class ObstacleMovement : MonoBehaviour
         spriteRenderer.color = glowColor;
         
         Color lineColor = glowColor;
-        lineColor.a = 0.15f;
+        lineColor.a = 0.3f;
 
         lineRenderer.startColor = lineColor;
         lineRenderer.endColor = lineColor;
+    }
+
+    public void FadeOut(float duration = 0.5f)
+    {
+        if (!isFading)
+        {
+            StartCoroutine(FadeOutRoutine(duration));
+        }
+    }
+    
+    private System.Collections.IEnumerator FadeOutRoutine(float duration)
+    {
+        isFading = true;
+
+        Color startSprite = spriteRenderer.color;
+        Color startLine = lineRenderer.startColor;
+        Color startChild = childSpriteRenderer != null ? childSpriteRenderer.color : Color.clear;
+
+        float elapsed = 0f;
+
+        while (elapsed < (duration + 0.1))
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = elapsed / duration;
+
+            Color s = startSprite;
+            s.a = Mathf.Lerp(startSprite.a, 0f, t);
+            spriteRenderer.color = s;
+
+            Color l = startLine;
+            l.a = Mathf.Lerp(startLine.a, 0f, t);
+            lineRenderer.startColor = l;
+            lineRenderer.endColor = l;
+
+            if (childSpriteRenderer != null)
+            {
+                Color c = startChild;
+                c.a = Mathf.Lerp(startChild.a, 0f, t);
+                childSpriteRenderer.color = c;
+            }
+
+            yield return null;
+        }
     }
 }

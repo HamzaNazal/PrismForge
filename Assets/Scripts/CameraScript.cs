@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -28,6 +29,8 @@ public class CameraScript : MonoBehaviour
     private float baseOrthoSize;
     private float targetOrthoSize;
     private Camera mainCam;
+
+    private bool isKeyboard;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -48,6 +51,9 @@ public class CameraScript : MonoBehaviour
         
         prism = GameObject.Find("Prism");
         if (helpButton != null){ helpButton.SetActive(false); }
+        
+        if (Keyboard.current != null) {isKeyboard = true;}
+        else {isKeyboard = false;}
     }
 
     void Update()
@@ -59,13 +65,13 @@ public class CameraScript : MonoBehaviour
             
             shakeTimer -= Time.deltaTime;
         }
-        else if (shakeTimer <= 0f)
+        else if (shakeTimer <= 0f || Time.timeScale == 0f)
         {
             shakeTimer = 0;
             transform.localPosition = originalPos;
         }
-        
-        else
+
+        if (isKeyboard)
         {
             if (Keyboard.current.pKey.wasPressedThisFrame && !isHelp)
             {
@@ -75,11 +81,11 @@ public class CameraScript : MonoBehaviour
             {
                 HelpButton();
             }
-        }
 
-        if (Keyboard.current.pKey.wasPressedThisFrame || Keyboard.current.hKey.wasPressedThisFrame)
-        {
-            ButtonManager.Instance.Click();
+            if (Keyboard.current.pKey.wasPressedThisFrame || Keyboard.current.hKey.wasPressedThisFrame)
+            {
+                ButtonManager.Instance.Click();
+            }
         }
         
         UpdateCameraZoom();

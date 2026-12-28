@@ -29,7 +29,7 @@ public class ScoreSystemScript : MonoBehaviour
         if (!death) {scoreText.text = score.ToString(); }
         else {scoreText.text = "0"; }
         
-        finalScoreText.text = $"Score: {score}";
+        finalScoreText.text = $"SCORE {score}";
 
         if (score > highScore)
         {
@@ -48,6 +48,6 @@ public class ScoreSystemScript : MonoBehaviour
 
     void UpdateHighScoreUI()
     {
-        highScoreText.text = $"Best: {highScore}";
+        highScoreText.text = $"BEST {highScore}";
     }
 }

@@ -8,6 +8,7 @@ public class DetectionSystem : MonoBehaviour
     public AudioClip deathSFX;
 
     public GameObject prism;
+    public GameObject faintPrism;
     
     public GameObject deathExplosion;
     public GameObject obstacleExplosionRed;
@@ -31,7 +32,12 @@ public class DetectionSystem : MonoBehaviour
         GameObject.Find("Main Camera").GetComponent<BackgroundColorCycler>().UpdateMaterials();
         
         cameraScript = GameObject.Find("Main Camera").GetComponent<CameraScript>();
-        playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
+
+        if (prism != null)
+        {
+            playerController = prism.GetComponent<PlayerController>();
+        }
+        
         audioSource = GetComponent<AudioSource>();
         
         var mainRed = obstacleExplosionRed.GetComponent<ParticleSystem>().main;
@@ -51,7 +57,7 @@ public class DetectionSystem : MonoBehaviour
         audioSource.Play();
     }
 
-    private void Death()
+    public void Death()
     {
         Vector2 pos = new Vector2(0, 0);
         deathExplosion.GetComponent<AudioSource>().clip = deathSFX;
@@ -61,6 +67,7 @@ public class DetectionSystem : MonoBehaviour
         cameraScript.GameOver();
         ScoreSystemScript.Instance.death = true;
         Destroy(prism);
+        StartCoroutine(ReturnFaintPrismToOriginalRotation());
     }
 
     void Update()
@@ -82,13 +89,13 @@ public class DetectionSystem : MonoBehaviour
         }
     }
 
-    void UpdatePlayerScale()
+    void UpdatePlayerScale(float multiplier)
     {
         if (playerController != null)
         {
             if (playerController.novaCounter < 15 && !playerController.nova)
             {
-                playerController.originalScale +=  new Vector3(0.025f, 0.025f, 0f);
+                playerController.originalScale +=  new Vector3(0.012f * multiplier, 0.012f * multiplier, 0f);
             }
         }
     }
@@ -137,7 +144,7 @@ public class DetectionSystem : MonoBehaviour
                 {
                     if (Vector2.Distance(localHitPos, corner) <= cornerThreshold)
                     {
-                        UpdatePlayerScale();
+                        UpdatePlayerScale(2);
                         playerController.novaCounter += 2;
                         ScoreSystemScript.Instance.AddScore(2);
                         cameraScript.Shake(0.14f, 0.14f);
@@ -151,7 +158,7 @@ public class DetectionSystem : MonoBehaviour
                     }
                 }
                 
-                UpdatePlayerScale();
+                UpdatePlayerScale(1);
                 playerController.novaCounter++;
                 ScoreSystemScript.Instance.AddScore(1);
                 cameraScript.Shake(0.1f, 0.1f);
@@ -177,6 +184,21 @@ public class DetectionSystem : MonoBehaviour
                 Death();
             }
             
+        }
+    }
+
+    IEnumerator ReturnFaintPrismToOriginalRotation()
+    {
+        float elapsed = 0f;
+
+        while (elapsed < 0.5f)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = elapsed / 0.5f;
+            
+            faintPrism.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.MoveTowards(faintPrism.transform.rotation.z, 0f, t));
+            
+            yield return null;
         }
     }
 

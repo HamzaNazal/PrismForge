@@ -51,7 +51,7 @@ public class ButtonManager : MonoBehaviour
     
     public void PlayScene()
     {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(2);
     }
 
     public void PlayButton()
@@ -67,7 +67,6 @@ public class ButtonManager : MonoBehaviour
         if (animator != null)
         {
             animator.SetTrigger("ReplayButtonPressed");
-            BackgroundMusic.Instance.FadeOut();
         }
     }
     
@@ -76,7 +75,6 @@ public class ButtonManager : MonoBehaviour
         if (animator != null)
         {
             animator.SetTrigger("HomeButtonPressed");
-            BackgroundMusic.Instance.FadeOut();
         }
     }
     
@@ -85,6 +83,14 @@ public class ButtonManager : MonoBehaviour
         if (animator != null)
         {
             animator.SetTrigger("ReturnToHomeButtonPressed");
+        }
+    }
+
+    public void DestroyObstacles()
+    {
+        foreach (GameObject obstacle in GameObject.FindGameObjectsWithTag("Obstacle"))
+        {
+            obstacle.GetComponent<ObstacleMovement>().FadeOut();
         }
     }
     
@@ -98,12 +104,12 @@ public class ButtonManager : MonoBehaviour
 
     public void HomeScene()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(0);
     }
 
     public void CustomizeScene()
     {
-        SceneManager.LoadScene(2);
+        SceneManager.LoadScene(1);
     }
 
     public void RightUpperColorButton()

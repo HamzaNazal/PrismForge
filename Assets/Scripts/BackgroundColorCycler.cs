@@ -31,7 +31,10 @@ public class BackgroundColorCycler : MonoBehaviour
 
     void Start()
     {
-        playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
+        if (GameObject.Find("Prism") != null)
+        {
+            playerController = GameObject.Find("Prism").GetComponent<PlayerController>();
+        }
         mainCam = Camera.main;
         UpdateColors();
         UpdateMaterials();

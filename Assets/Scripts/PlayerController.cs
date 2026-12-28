@@ -41,47 +41,46 @@ public class PlayerController : MonoBehaviour
     
     void LateUpdate()
     {
-        if (Pointer.current != null)
+        float inputDir = 0f;
+        float halfScreen = Screen.width * 0.5f;
+        
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
         {
-            if (Pointer.current.press.isPressed)
-            {
-                if (Pointer.current.position.ReadValue().x < halfScreenWidth)
-                {
-                    targetSpeed = maxSpeed;
-                }
-                else
-                {
-                    targetSpeed = -maxSpeed;
-                }
-            }
+            float touchX = Touchscreen.current.primaryTouch.position.ReadValue().x;
+            inputDir = touchX < halfScreen ? 1f : -1f;
         }
-        if (Keyboard.current != null)
+        else if (Mouse.current != null && Mouse.current.leftButton.isPressed)
+        {
+            float mouseX = Mouse.current.position.ReadValue().x;
+            inputDir = mouseX < halfScreen ? 1f : -1f;
+        }
+        else if (Keyboard.current != null)
         {
             if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-            {
-                targetSpeed = maxSpeed;
-            }
+                inputDir = 1f;
             else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-            {
-                targetSpeed = -maxSpeed;
-            }
-            else
-            {
-                targetSpeed = 0;
-            }
+                inputDir = -1f;
         }
+
+        targetSpeed = inputDir * maxSpeed;
         currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref velocity, acceleration);
-        
-        gameObject.transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
-        faintPrism.transform.Rotate(Vector3.forward, currentSpeed/80 * Time.deltaTime);
+
+        transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
+        faintPrism.transform.Rotate(Vector3.forward, (currentSpeed / 80f) * Time.deltaTime);
 
         if (electricHumSFX != null && audioSource != null)
         {
-            audioSource.volume = Mathf.Lerp(0, 0.3f, Mathf.Abs(currentSpeed));
+            audioSource.volume = Mathf.Lerp(0f, 0.3f, Mathf.Abs(currentSpeed) / maxSpeed);
         }
-        
-        transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 12);
+
+        if (Time.timeScale == 0)
+        {
+            audioSource.volume = 0f;
+        }
+
+        transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 12f);
     }
+
 
     public void Punch(float multiplier = 1.2f)
     {
