@@ -24,6 +24,8 @@ public class DetectionSystem : MonoBehaviour
     
     public Material firstTint;
     public Material secondTint;
+
+    private float novaTimer;
     
     private void Start()
     {
@@ -49,6 +51,19 @@ public class DetectionSystem : MonoBehaviour
         Color glowColorBlue = mainBlue.startColor.color * 3.5f;
         glowColorBlue.a = 1f;
         mainBlue.startColor = glowColorBlue;
+
+        if (PlayerPrefs.GetInt("CurrentDifficultyIndex", 0) == 0)
+        {
+            novaTimer = 2.5f;
+        }
+        else if (PlayerPrefs.GetInt("CurrentDifficultyIndex", 0) == 1)
+        {
+            novaTimer = 2f;
+        }
+        else
+        {
+            novaTimer = 1.75f;
+        }
     }
     
     void PlayExplosion()
@@ -72,6 +87,8 @@ public class DetectionSystem : MonoBehaviour
 
     void Update()
     {
+        audioSource.volume = PlayerPrefs.GetFloat("SFX", 0.5f);
+        
         if (playerController != null)
         {
             if (playerController.novaCounter > 15 && !playerController.nova)
@@ -105,7 +122,7 @@ public class DetectionSystem : MonoBehaviour
         cameraScript.Shake(0.25f, 0.25f);
         playerController.Punch(1.75f);
         playerController.nova = true;
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(novaTimer);
         while (GameObject.FindGameObjectsWithTag("Obstacle").Length != 0)
         {
             yield return new WaitForSeconds(0.1f);

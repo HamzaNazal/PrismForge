@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class PlayerController : MonoBehaviour
     public AudioClip electricHumSFX;
     
     private float currentSpeed;
-    private float maxSpeed = 455f;
+    private float maxSpeed = 650f;
     private float targetSpeed = 450f;
     private float acceleration = 0.045f;
     private float velocity = 0f;
@@ -21,10 +22,27 @@ public class PlayerController : MonoBehaviour
     
     public int novaCounter = 0;
     public bool nova = false;
+    
+    public Slider sfxSlider;
+    private const string SfxPrefKey = "SFX";
+    
+    public Slider sensitivitySlider;
+    private const string SensitivityPrefKey = "Sensitivity";
+    private float sensitivity;
 
     void Start()
     {
-        halfScreenWidth = Screen.width / 2;
+        float savedSensitivity = PlayerPrefs.GetFloat(SensitivityPrefKey, 0.7f);
+        float savedSFX = PlayerPrefs.GetFloat(SfxPrefKey, 0.5f);
+        
+        sensitivitySlider.SetValueWithoutNotify(savedSensitivity);
+        ApplySensitivity(savedSensitivity);
+        sensitivitySlider.onValueChanged.AddListener(SetSensitivity);
+        
+        sfxSlider.SetValueWithoutNotify(savedSFX);
+        sfxSlider.onValueChanged.AddListener(SetSFX);
+        
+        halfScreenWidth = Mathf.RoundToInt(Screen.width / 2);
         audioSource = GetComponent<AudioSource>();
         
         if (electricHumSFX != null && audioSource != null)
@@ -38,6 +56,8 @@ public class PlayerController : MonoBehaviour
         var deathParticlesMain = deathParticles.GetComponent<ParticleSystem>().main;
         deathParticlesMain.startColor = new ParticleSystem.MinMaxGradient(GameColors.firstColor, GameColors.secondColor);
     }
+    
+    void Update() => audioSource.volume = PlayerPrefs.GetFloat("SFX", 0.5f);
     
     void LateUpdate()
     {
@@ -62,7 +82,7 @@ public class PlayerController : MonoBehaviour
                 inputDir = -1f;
         }
 
-        targetSpeed = inputDir * maxSpeed;
+        targetSpeed = inputDir * maxSpeed * sensitivity;
         currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref velocity, acceleration);
 
         transform.Rotate(Vector3.back, currentSpeed * Time.deltaTime);
@@ -85,5 +105,23 @@ public class PlayerController : MonoBehaviour
     public void Punch(float multiplier = 1.2f)
     {
         transform.localScale = originalScale * multiplier;
+    }
+    
+    public void SetSensitivity(float value)
+    {
+        ApplySensitivity(value);
+        PlayerPrefs.SetFloat(SensitivityPrefKey, value);
+        PlayerPrefs.Save();
+    }
+
+    private void ApplySensitivity(float value)
+    {
+        sensitivity = value;
+    }
+    
+    public void SetSFX(float value)
+    {
+        PlayerPrefs.SetFloat(SfxPrefKey, value);
+        PlayerPrefs.Save();
     }
 }

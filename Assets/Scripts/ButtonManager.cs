@@ -44,6 +44,11 @@ public class ButtonManager : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        audioSource.volume = PlayerPrefs.GetFloat("SFX", 0.5f);
+    }
+
     public void Click()
     {
         audioSource.Play();

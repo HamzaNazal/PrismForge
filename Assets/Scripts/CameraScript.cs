@@ -1,9 +1,8 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
+using TMPro;
 
 public class CameraScript : MonoBehaviour
 {
@@ -16,9 +15,17 @@ public class CameraScript : MonoBehaviour
     private GameObject prism;
     public GameObject helpButton;
     public GameObject instructionsPage;
-    private static bool isHelp = false;
+    private bool isHelp = false;
+
+    public GameObject settingsButton;
+    public GameObject settingsPage;
+    private bool isSettings = false;
+
+    public TextMeshProUGUI sfxText;
+    public TextMeshProUGUI sensitivityText;
+    private const string SensitivityPrefKey = "Sensitivity";
     
-    private static bool isPaused = false;
+    private bool isPaused = false;
     public GameObject pauseButton;
     public GameObject pauseText;
     public Sprite pausedSprite;
@@ -31,14 +38,18 @@ public class CameraScript : MonoBehaviour
     private Camera mainCam;
 
     private bool isKeyboard;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Awake()
     {
         mainCam = Camera.main;
         originalPos = transform.localPosition;
         buttonImage = pauseButton.GetComponent<Image>();
+
+        isHelp = false;
+        isSettings = false;
         instructionsPage.SetActive(false);
+        settingsPage.SetActive(false);
+        settingsButton.SetActive(false);
     }
 
     void Start()
@@ -58,6 +69,12 @@ public class CameraScript : MonoBehaviour
 
     void Update()
     {
+        int sensitivity = Mathf.RoundToInt(PlayerPrefs.GetFloat(SensitivityPrefKey) * 100);
+        sensitivityText.text = sensitivity + "%";
+        
+        int sfx = Mathf.RoundToInt(PlayerPrefs.GetFloat("SFX") * 100);
+        sfxText.text = sfx + "%";
+        
         if (shakeTimer > 0f)
         {
             Vector2 randomOffset = Random.insideUnitCircle * shakeMagnitude;
@@ -113,24 +130,30 @@ public class CameraScript : MonoBehaviour
         animator.SetTrigger("GameOver");
     }
 
+
     public void HelpButton()
     {
-        isHelp = !isHelp;
+        if (isSettings) return;
 
-        if (isHelp)
-        {
-            instructionsPage.SetActive(true);
-        }
-        else
-        {
-            instructionsPage.SetActive(false);
-        }
+        isHelp = !isHelp;
+        instructionsPage.SetActive(isHelp);
+    }
+
+
+    public void SettingsButton()
+    {
+        if (isHelp) return;
+
+        isSettings = !isSettings;
+        settingsPage.SetActive(isSettings);
     }
     
     public void PauseGame()
     {
         if (prism != null)
         {
+            if (isPaused && (isHelp || isSettings)) return;
+
             isPaused = !isPaused;
 
             if (isPaused)
@@ -140,23 +163,35 @@ public class CameraScript : MonoBehaviour
                 BackgroundMusic.Instance.audioSource.Pause();
                 shakeTimer = 0f;
                 pauseText.SetActive(true);
-                
-                if (helpButton != null){ helpButton.SetActive(true); }
+                settingsButton.SetActive(true);
+                if (helpButton != null) { helpButton.SetActive(true); }
             }
-            else if (!isHelp)
+            else
             {
                 buttonImage.sprite = unpausedSprite;
                 Time.timeScale = 1f;
                 BackgroundMusic.Instance.audioSource.UnPause();
                 pauseText.SetActive(false);
-                if (helpButton != null){ helpButton.SetActive(false); }
+
+                isHelp = false;
+                isSettings = false;
+                instructionsPage.SetActive(false);
+                settingsPage.SetActive(false);
+                settingsButton.SetActive(false);
+                if (helpButton != null) { helpButton.SetActive(false); }
             }
         }
         else
         {
+            isPaused = false;
+            isHelp = false;
+            isSettings = false;
             Time.timeScale = 1f;
             BackgroundMusic.Instance.audioSource.UnPause();
             pauseText.SetActive(false);
+            instructionsPage.SetActive(false);
+            settingsPage.SetActive(false);
         }
     }
+
 }

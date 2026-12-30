@@ -15,7 +15,7 @@ public class ObstacleManager : MonoBehaviour
         Normal
     }
 
-    private float beatInterval = 0.8f;
+    private float beatInterval = 1f;
     private float currentInterval;
     private float radius = 7f;
 
@@ -35,7 +35,7 @@ public class ObstacleManager : MonoBehaviour
     private bool isSpawning = false;
     
     private float survivalTime;
-    public float maxIntensity = 1.6f;
+    public float maxIntensity = 1.4f;
     public float intensity = 1f;
     
     void Awake()
@@ -60,18 +60,18 @@ public class ObstacleManager : MonoBehaviour
 
         if (GameColors.currentDifficultyIndex == 0)
         {
-            beatInterval = 1.1f;
-            maxIntensity = 1.25f;
+            beatInterval = 1.25f;
+            maxIntensity = 1.2f;
         }
         else if (GameColors.currentDifficultyIndex == 1)
         {
-            beatInterval = 0.85f;
-            maxIntensity = 1.5f;
+            beatInterval = 1f;
+            maxIntensity = 1.4f;
         }
         else
         {
-            beatInterval = 0.75f;
-            maxIntensity = 1.7f;
+            beatInterval = 0.85f;
+            maxIntensity = 1.5f;
         }
         
         currentInterval = beatInterval;

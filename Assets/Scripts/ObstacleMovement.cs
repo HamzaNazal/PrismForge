@@ -11,7 +11,7 @@ public class ObstacleMovement : MonoBehaviour
     private Color glowColor;
 
     private float radius = 7f;
-    private float timeDuration = 2.2f;
+    private float timeDuration = 2.5f;
     private float speed;
 
     private float size = 0.5f;
@@ -50,8 +50,8 @@ public class ObstacleMovement : MonoBehaviour
             playerController = prismObj.GetComponent<PlayerController>();
         }
 
-        if (GameColors.currentDifficultyIndex == 0) timeDuration = 2.2f / 0.7f;
-        else if (GameColors.currentDifficultyIndex == 2) timeDuration = 2.2f / 1.2f;
+        if (GameColors.currentDifficultyIndex == 0) timeDuration = 2.5f / 0.65f;
+        else if (GameColors.currentDifficultyIndex == 2) timeDuration = 2.5f / 1.2f;
         
         transform.localScale = new Vector3(size, size, 1);
         
@@ -67,6 +67,7 @@ public class ObstacleMovement : MonoBehaviour
     void Update()
     {
         if (isFading) return;
+        
         
         if (playerController != null && playerController.nova)
         {
@@ -104,10 +105,10 @@ public class ObstacleMovement : MonoBehaviour
                 childSpriteRenderer.color = sColor;
             }
 
-            if (dist >= 2.125f)
+            if (dist >= 2.7f)
             {
                 sColor.a = Mathf.MoveTowards(sColor.a, 0.02f, 4f * Time.deltaTime);
-                lColor.a = Mathf.MoveTowards(lColor.a, 0.01f, 4f * Time.deltaTime);
+                lColor.a = Mathf.MoveTowards(lColor.a, 0.02f, 4f * Time.deltaTime);
             }
             else
             {
@@ -152,7 +153,9 @@ public class ObstacleMovement : MonoBehaviour
     {
         AudioSource audioSource = GetComponent<AudioSource>();
         
-        if (!hasShifted && Vector2.Distance(transform.position, Vector2.zero) <= 2.75f)
+        audioSource.volume = PlayerPrefs.GetFloat("SFX", 0.5f);
+        
+        if (!hasShifted && Vector2.Distance(transform.position, Vector2.zero) <= 3.1f)
         {
             colorType = (colorType == ColorTypes.First) ? ColorTypes.Second : ColorTypes.First;
             
@@ -178,7 +181,7 @@ public class ObstacleMovement : MonoBehaviour
         spriteRenderer.color = glowColor;
         
         Color lineColor = glowColor;
-        lineColor.a = 0.3f;
+        lineColor.a = 0.5f;
 
         lineRenderer.startColor = lineColor;
         lineRenderer.endColor = lineColor;
